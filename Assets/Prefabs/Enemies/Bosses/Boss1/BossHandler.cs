@@ -18,6 +18,8 @@ public class BossHandler : EnemyController
 {
     [SerializeField] private CircleCollider2D _collider;
     [SerializeField] private SpriteRenderer _spriteRenderer;
+    [SerializeField] private Transform _irisTransform;
+
     private BoxCollider2D _thisCollider;
     private float _timer;
     private bool _timerFinished = false;
@@ -163,7 +165,7 @@ public class BossHandler : EnemyController
         }
     }
     
-    protected void Update()
+    protected override void Update()
     {
         base.Update();
 
@@ -178,6 +180,8 @@ public class BossHandler : EnemyController
             return;
         }
         DisableAll();
+        LookAtTarget(); // for rotating the eyeball
+
         float radius = _wave.transform.localScale.x * 0.5f;
         float distSq = Vector3.SqrMagnitude(_wave.transform.position - _targetAttacking.transform.position);
 
@@ -293,6 +297,18 @@ public class BossHandler : EnemyController
                 }
 
         }
+    }
+
+    private void LookAtTarget() // boss moves the iris transform so the eyeball is looking at its target
+    {
+        if (_targetAttacking == null) { return; }
+
+        Vector2 direction = _targetAttacking.transform.position - _irisTransform.position;
+
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg; // gets angle of the direction in ungabunga radians,
+                                                                             // then converts to english degrees
+
+        _irisTransform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
     private void FindNewAttackState()

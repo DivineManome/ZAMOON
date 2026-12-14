@@ -33,7 +33,7 @@ public class EnemyController : MonoBehaviour
         if (_takingDamage == false && _isImmuneToDamage == false) { _health -= damage; _takingDamage = true; _takeDamageCount = 0.1f; }
     }
 
-    protected void Update()
+    protected virtual void Update()
     {
         if (_targetAttacking != null)
         {
