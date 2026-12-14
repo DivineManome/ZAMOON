@@ -17,7 +17,6 @@ public class MeleeEnemy : EnemyController
     private Animator animator;
 
     private bool _isAttacking = false;
-    public bool IsAttacking { get { return _isAttacking; } }
 
     public float detectRadius = 20f;
     public float loseRadius = 20f;
@@ -198,6 +197,7 @@ public class MeleeEnemy : EnemyController
                 attackRange.enabled = true;
                 _meleeTimer = 0.1f;
                 animator.SetBool("IsAttacking", true);
+                _isAttacking = true;
 
             }
             else
@@ -205,6 +205,7 @@ public class MeleeEnemy : EnemyController
                 attackRange.enabled = false;
                 _meleeTimer = 1.0f;
                 animator.SetBool("IsAttacking", false);
+                _isAttacking = false;
             }
         }
         else
@@ -224,6 +225,6 @@ public class MeleeEnemy : EnemyController
     protected override void Died()
     {
         _player.AddToInventory(_itemDrop);
-        StartCoroutine(Wait(3f, gameObject));//
+        StartCoroutine(Wait(3f, gameObject));
     }
 }
