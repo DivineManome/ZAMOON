@@ -405,7 +405,6 @@ public class PlayerMovement_S : MainController
 
     public void AddToInventory(Item item)
     {
-        Debug.Log("Added to inv");
         _inventorySystem.AddItem(item);
 
         _notifs.SetActive(true);

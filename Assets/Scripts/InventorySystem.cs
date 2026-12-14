@@ -80,6 +80,7 @@ public class InventorySystem : MonoBehaviour
 
     public void AddItem(Item itemPrefab)
     {
+
         _items.Add(itemPrefab.SpawnThisItem(this, _contentParent, itemPrefab.type, itemPrefab.level));
 
         SortByType();

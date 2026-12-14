@@ -29,7 +29,6 @@ public class Item : MonoBehaviour
 
     void Awake()
     {
-        _colors = new List<Color>();
         _image = GetComponent<Image>();
         _isActive = false;
         Button btn = GetComponent<Button>();

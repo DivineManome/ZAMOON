@@ -21,6 +21,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] protected Item _itemDrop;
 
     protected bool died = false;
+    protected bool hasGotDrop = false;
 
     public bool GetDied { get { return died; } }
 

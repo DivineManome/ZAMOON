@@ -680,7 +680,11 @@ public class BossHandler : EnemyController
 
     protected override void Died()
     {
-        died = true;
-        StartCoroutine(Die(3f, gameObject));
+        if (!hasGotDrop)
+        {
+            hasGotDrop = true;
+            died = true;
+            StartCoroutine(Die(3f, gameObject));
+        }
     }
 }
