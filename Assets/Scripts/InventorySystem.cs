@@ -26,42 +26,48 @@ public class InventorySystem : MonoBehaviour
     private float _tempStamina;
 
     [SerializeField] private Button _exitButton;
-    [SerializeField] private Canvas _inventoryPanel;
+    [SerializeField] private Canvas _canvas;
+    public Canvas GetCanvas { get { return _canvas; } }
 
     void Start()
     {
-        for (int i = 0; i < startItems.Count; i++)
-        {
-            Item.Type randomType = (Item.Type)UnityEngine.Random.Range(0, 3);
-            float randomLevel = UnityEngine.Random.Range(1, 3);
-            AddItem(startItems[i], randomType, randomLevel);
-        }
+        // for testing
+        //for (int i = 0; i < startItems.Count; i++)
+        //{
+        //    Item.Type randomType = (Item.Type)UnityEngine.Random.Range(0, 2);
+        //    float randomLevel = UnityEngine.Random.Range(1, 3);
+        //    startItems[i]._type = randomType;
+        //    startItems[i]._level = randomLevel;
+        //    AddItem(startItems[i]);
+        //}
+        //for (int i = 0; i < _equipSlots.Length; i++)
+        //{
+        //    _equipSlots[i].Initialize(this);
+        //}
         _playerController = GetComponentInParent<PlayerMovement_S>();
-        for (int i = 0; i < _equipSlots.Length; i++)
-        {
-            _equipSlots[i].Initialize(this);
-        }
         if (_exitButton != null)
         {
             _exitButton.onClick.AddListener(CloseTab);
         }
+        //OpenedTab();
     }
 
-    void OpenedTab()
+    public void OpenTab()
     {
         _tempAtk = _playerController.Attack;
         _tempDef = _playerController.Defense;
         _tempStamina = _playerController.MaxStamina;
+        _canvas.enabled = true;
         Time.timeScale = 0f;
     }
 
-    void CloseTab()
+    public void CloseTab()
     {
         _playerController.SetAllStats(_tempAtk, _tempDef, _tempStamina);
         Time.timeScale = 1f;
-        if (_inventoryPanel != null)
+        if (_canvas != null)
         {
-            _inventoryPanel.enabled = false;
+            _canvas.enabled = false;
         }
     }
 
@@ -72,9 +78,9 @@ public class InventorySystem : MonoBehaviour
         _staminaDisplay.text = "Stamina:\t" + _tempStamina;
     }
 
-    public void AddItem(Item itemPrefab, Item.Type type, float level)
+    public void AddItem(Item itemPrefab)
     {
-        _items.Add(itemPrefab.SpawnThisItem(this, _contentParent, type, level));
+        _items.Add(itemPrefab.SpawnThisItem(this, _contentParent, itemPrefab.type, itemPrefab.level));
 
         SortByType();
         UpdateScrollView();
@@ -91,8 +97,8 @@ public class InventorySystem : MonoBehaviour
     {
         _items = _items
             .OrderByDescending(item => item._isActive)
-            .ThenBy(item => item._Type)
-            .ThenByDescending(item => item.Level)
+            .ThenBy(item => item.type)
+            .ThenByDescending(item => item.level)
             .ToList();
 
         for (int i = 0; i < _items.Count; i++)
@@ -135,8 +141,8 @@ public class InventorySystem : MonoBehaviour
 
     private void ApplyStatChange(Item item, bool isAdding)
     {
-        float modifier = isAdding ? item.Value : -item.Value;
-        switch (item._Type)
+        float modifier = isAdding ? item.value : -item.value;
+        switch (item.type)
         {
             case Item.Type.Attack: _tempAtk += modifier; break;
             case Item.Type.Defense: _tempDef += modifier; break;

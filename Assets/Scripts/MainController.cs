@@ -23,6 +23,7 @@ public class MainController : MonoBehaviour
     protected bool isTakingDamage = false;
     public bool IsTakingDamage { get { return isTakingDamage; } }
 
+
     public virtual void Died()
     {
     }

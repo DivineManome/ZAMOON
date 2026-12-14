@@ -74,6 +74,8 @@ public class PlayerMovement_S : MainController
     [SerializeField] Camera playerCamera;
     [SerializeField] UnityEngine.UI.Image takeDamageScreen;
 
+    [SerializeField] private GameObject _notifs;
+
     protected override void Start()
     {
         animator = GetComponent<Animator>();

@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class EnemyController : MonoBehaviour
 {
+    public Transform player;
     [Header("Basic Stats")]
     [SerializeField] protected float _health;
     [SerializeField] protected float _maxHealth;
@@ -17,6 +18,7 @@ public class EnemyController : MonoBehaviour
 
     [SerializeField] private CircleCollider2D attackRadius;
     public CircleCollider2D AttackRadius { get { return attackRadius; } }
+    [SerializeField] protected Item _itemDrop;
 
     protected bool died = false;
 

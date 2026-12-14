@@ -2,8 +2,13 @@ using UnityEngine;
 
 public class CollideWithAttackablePlayer : MonoBehaviour
 {
-    [SerializeField] private ArcherEnemy enemyController;
+    private EnemyController enemyController;
     private MainController currentTarget = null;
+
+    void Awake()
+    {
+        enemyController = GetComponentInParent<EnemyController>();
+    }
 
     private void Update()
     {
@@ -23,10 +28,8 @@ public class CollideWithAttackablePlayer : MonoBehaviour
         if (currentTarget == null)
         {
             BuddyController bc = collision.GetComponentInParent<BuddyController>();
-            Debug.Log(bc);
             if (bc)
             {
-                Debug.Log(bc.buddyState);
                 if (bc.buddyState == BuddyController.BuddyState.Traveled || bc.buddyState == BuddyController.BuddyState.Attackable)
                 {
                     Debug.Log("Buddy set as current target");

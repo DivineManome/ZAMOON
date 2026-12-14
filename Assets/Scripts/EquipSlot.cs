@@ -32,7 +32,7 @@ public class EquipSlot : MonoBehaviour, IPointerClickHandler
     {
         _equippedItem = item;
         if (_slotImage != null) _slotImage.color = itemColor;
-        if (_slotText != null) _slotText.text = $"{item._Type}:\tLv.{item.Level}";
+        if (_slotText != null) _slotText.text = $"{item.type}:\tLv.{item.level}";
     }
 
     public void ClearSlot()

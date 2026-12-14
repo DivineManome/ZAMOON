@@ -8,9 +8,9 @@ using UnityEngine.AI;
 
 public class ArcherEnemy : EnemyController
 {
-    public Transform player;
     public List<Transform> waypoints;
     [SerializeField] private GameObject bullet;
+    [SerializeField] private PlayerMovement_S _player;
 
     private Animator animator;
 
@@ -39,6 +39,9 @@ public class ArcherEnemy : EnemyController
 
     private void Awake()
     {
+        _itemDrop.type = (Item.Type)Random.Range(0, 2);
+        _itemDrop.level = Random.Range(1, 5);
+
         agent = GetComponent<NavMeshAgent>();
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
         agent.updateRotation = false;
@@ -188,9 +191,7 @@ public class ArcherEnemy : EnemyController
         waitTimer = waitAtWaypoint;
     }
 
-
     //-------------------------------------------------------------------------
-
 
     void OnDrawGizmosSelected()
     {
@@ -234,6 +235,7 @@ public class ArcherEnemy : EnemyController
 
     protected override void Died()
     {
+        _player.AddToInventory(_itemDrop);
         StartCoroutine(Wait(3f, gameObject));
     }
 }
