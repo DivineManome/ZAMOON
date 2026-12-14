@@ -49,10 +49,22 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BankShadowSize: 5
     - _Blade: -0.12
     - _BladeLength: 0.93
-    - _BottomWobble: 0.2
+    - _BottomWobble: 0.168
+    - _CornerSharp: 1.08
     - _DepthScale: 0.937
+    - _DepthSide: 0
+    - _DepthTop: 0.5
+    - _DirtDarkCut: 0.3
+    - _DirtLightCut: 0.68
+    - _DirtPatchScale: 1.3
+    - _DirtPatchStretch: 1.74
+    - _DirtRagged: 0.15
+    - _DirtSpeck: 0.06
+    - _EdgeLap: 2
+    - _EdgeLapSpeed: 0.6
     - _EdgeLine: 0.448
     - _EnableExternalAlpha: 0
     - _FoamDensity: 0.6
@@ -63,6 +75,15 @@ Material:
     - _MiniWaveSpeed: 0.35
     - _MiniWaveStrength: 0.398
     - _PPU: 32
+    - _PatchDarkCut: 0.13
+    - _PatchDrift: 0
+    - _PatchLightCut: 0.466
+    - _PatchNibs: 1
+    - _PatchRagged: 0.071
+    - _PatchScale: 0.67
+    - _PatchStretch: 2.15
+    - _PatchTips: 1
+    - _PebbleDensity: 0.18
     - _RippleOpen: 0.175
     - _RippleShore: 0.525
     - _RippleSize: 0.3
@@ -70,28 +91,46 @@ Material:
     - _RippleSpread: 3.34
     - _RippleTrail: 2.42
     - _ShadowSize: 1.12
-    - _ShadowSpike: 2.03
+    - _ShadowSpike: 2.35
+    - _ShadowWobble: 1.5
     - _ShallowWidth: 0.5
-    - _TipChance: 0.407
+    - _SideShadowSize: 2
+    - _TipChance: 0.375
+    - _TopEdgeLine: 0.85
+    - _TuftDensity: 0.157
+    - _Warp: 0.086
+    - _WarpScale: 5.22
     - _WaveReach: 0.3
     - _WaveSpeed: 0.5
-    - _Wobble: 0.1
+    - _Wobble: 0
     - _ZWrite: 0
     m_Colors:
+    - _BankShadow: {r: 0.089999996, g: 0.29999998, b: 0.35999998, a: 1}
     - _C0: {r: 0.06427197, g: 0.48591834, b: 0.6679245, a: 1}
     - _C1: {r: 1, g: 0.9449751, b: 0.7905661, a: 1}
     - _C2: {r: 0.45, g: 0.29999998, b: 0.17999998, a: 1}
-    - _C3: {r: 0.19999996, g: 0.5, b: 0.19999996, a: 1}
+    - _C3: {r: 0.45882356, g: 0.5921569, b: 0.26666668, a: 1}
     - _C4: {r: 0.9547169, g: 0.9547169, b: 0.9547169, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _DirtPatchDark: {r: 0.39999998, g: 0.25999996, b: 0.14999998, a: 1}
+    - _DirtPatchLight: {r: 0.50999993, g: 0.34999996, b: 0.21999997, a: 1}
+    - _DirtSpeckDark: {r: 0.31999996, g: 0.19999996, b: 0.10999996, a: 1}
+    - _DirtSpeckLight: {r: 0.58, g: 0.41999996, b: 0.27999997, a: 1}
     - _EdgeColor: {r: 0.6867853, g: 0.8528287, b: 0.89433956, a: 1}
     - _FoamColor: {r: 0.21483088, g: 0.55158603, b: 0.79622644, a: 1}
     - _GrassDark: {r: 0.11999995, g: 0.33999997, b: 0.15999997, a: 1}
     - _GrassLight: {r: 0.37999994, g: 0.68, b: 0.27999997, a: 1}
+    - _GrassPatchDark: {r: 0.41210872, g: 0.5396226, b: 0.23112138, a: 1}
+    - _GrassPatchLight: {r: 0.49636006, g: 0.645283, b: 0.28611603, a: 1}
     - _MapSize: {r: 32, g: 32, b: 0, a: 0}
+    - _Origin: {r: 0, g: 0, b: 0, a: 0}
+    - _PebbleDark: {r: 0.29999998, g: 0.23999995, b: 0.19999996, a: 1}
+    - _PebbleLight: {r: 0.62, g: 0.54999995, b: 0.4699999, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
     - _RippleColor: {r: 1, g: 1, b: 1, a: 1}
     - _ShallowColor: {r: 0.16999996, g: 0.41999996, b: 0.58, a: 1}
+    - _TuftDark: {r: 0.43999997, g: 0.6, b: 0.18999997, a: 1}
+    - _TuftLight: {r: 0.58, g: 0.65, b: 0.36999997, a: 1}
     - _W0: {r: 0.089134924, g: 0.39177483, b: 0.4415095, a: 1}
     - _W1: {r: 0.099800624, g: 0.41850838, b: 0.4943396, a: 1}
     - _W2: {r: 0.16885005, g: 0.52203953, b: 0.5773585, a: 1}
