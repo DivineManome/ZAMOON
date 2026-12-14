@@ -39,7 +39,7 @@ public class BuddyController : MainController
 
     public BuddyState buddyState;
 
-    void Start()
+    protected override void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
@@ -51,7 +51,7 @@ public class BuddyController : MainController
         base.Start();
     }
 
-    void Update()
+    protected override void Update()
     {
         if (currentHealth <= 0) { return; }
         if (player != null && agent.isOnNavMesh)

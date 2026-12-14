@@ -418,14 +418,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a25ca1a55745d3c4b8f7750e10ebc935, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHandler
+  player: {fileID: 0}
   _health: 1000
   _maxHealth: 1000
   _takingDamage: 0
   _isImmuneToDamage: 0
   attackRadius: {fileID: 2576128814744891537}
+  _itemDrop: {fileID: 0}
   _collider: {fileID: 2576128814744891537}
   _spriteRenderer: {fileID: 888885225764672664}
-  _irisTransform: {fileID: 6074830840978791475}
+  _irisPivot: {fileID: 6074830840978791475}
+  _maxIrisDistanceX: 2.8
+  _maxIrisDistanceY: 0.64
+  _maxIrisRotation: 60
   _spriteWhileJumping: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
   _originalSprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   _jumpSR: {fileID: 6111470401835417918}
@@ -1699,7 +1704,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6074830840978791475}
   m_Layer: 0
-  m_Name: Iris_Transform
+  m_Name: Iris_Pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
