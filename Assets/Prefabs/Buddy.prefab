@@ -516,10 +516,10 @@ CircleCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 8200
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 8183
+    m_Bits: 6143
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -1149,12 +1149,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuddyController
   maxHealth: 100
-  currentHealth: 0
+  currentHealth: 100
   healthSlider: {fileID: 4737895356485404309}
   defense: 0
   attack: 0
-  maxStamina: 100
-  currentStamina: 100
   player: {fileID: 0}
   acceleration: 25
   buddyCollider: {fileID: 5269402608788813765}
@@ -1263,10 +1261,10 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 16384
+    m_Bits: 16896
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 16383
+    m_Bits: 13823
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2

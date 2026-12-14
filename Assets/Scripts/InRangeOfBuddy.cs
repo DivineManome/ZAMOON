@@ -23,7 +23,7 @@ public class InRangeOfBuddy : MonoBehaviour
             }
         }
     }
-    
+
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (buddyController.buddyState == BuddyController.BuddyState.Attackable)
@@ -35,8 +35,15 @@ public class InRangeOfBuddy : MonoBehaviour
             if (currentEnemy == null && enemyController != null)
             {
                 currentEnemy = enemyController;
-                currentTarget = collision.gameObject;
                 buddyController.MoveToEnemy(collision.gameObject);
+                if (enemyController is BossHandler boss && boss.CurrentAttackState == BossHandler.AttackState.Jump)
+                {
+                     currentTarget = collision.gameObject;
+                }
+                else
+                {
+                    currentTarget = enemyController.gameObject;
+                }
             }
         }
         PlayerMovement_S playerController = collision.GetComponentInParent<PlayerMovement_S>();

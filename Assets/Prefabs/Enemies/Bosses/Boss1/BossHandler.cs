@@ -13,6 +13,7 @@ public class BossHandler : EnemyController
     private float _timer;
     private bool _timerFinished = false;
     private AttackState _currentAttackState;
+    public AttackState CurrentAttackState { get { return _currentAttackState; } }
     private BossPhase _currentBossPhase;
     private float _currentbossphase;
 
@@ -51,7 +52,7 @@ public class BossHandler : EnemyController
 
     public BuddyController buddyController = null;
 
-    enum AttackState
+    public enum AttackState
     {
         Nothing = 0,
         Jump = 2,

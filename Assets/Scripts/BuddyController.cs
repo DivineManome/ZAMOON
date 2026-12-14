@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
@@ -119,6 +120,7 @@ public class BuddyController : MainController
             Vector2 closestPoint = new Vector2(0,0);
             if (col)
             {
+                Debug.Log(col);
                 closestPoint = col.ClosestPoint(transform.position);
             }
             else
@@ -127,11 +129,12 @@ public class BuddyController : MainController
                 if (boxCol)
                 {
                     closestPoint = boxCol.ClosestPoint(transform.position);
+                    Debug.Log(closestPoint);
                 }
             }
             float dist = Vector2.Distance(transform.position, closestPoint);
             Vector3 direction = ((Vector3)closestPoint - transform.position).normalized;
-            if (dist > maxRange) { return; }
+            //if (dist > maxRange) { return; }
             float overshootDistance = 1f;
             Vector3 shootLocation = (Vector3)closestPoint + direction * overshootDistance;
             GameObject cloneBullet = Instantiate(bullet, transform.position, Quaternion.identity);
@@ -153,17 +156,28 @@ public class BuddyController : MainController
 
     public void MoveToEnemy(GameObject enemy)
     {
-        EnemyController enemyController = enemy.GetComponent<EnemyController>();
-        EnemyController enemyControllerInParent = enemy.GetComponentInParent<EnemyController>();
-        float radius = 0;
-        if (enemyController) { radius = enemyController.AttackRadius.radius; }
-        else if (enemyControllerInParent) { radius = enemyControllerInParent.AttackRadius.radius; }
-        else { return; }
-        Vector3 enemyPos = enemy.transform.position;
-        Vector3 dir = (enemy.transform.position - transform.position).normalized;
-        Vector3 offset = new Vector3(0f, 1.7f, 0f);
-        Vector3 targetPos = transform.position + (dir * radius) + offset;
-        attackLocation = targetPos;
+        EnemyController ec =
+            enemy.GetComponent<EnemyController>() ??
+            enemy.GetComponentInParent<EnemyController>();
+
+        if (ec == null)
+            return;
+        Vector3 enemyPos = new Vector3(0,0,0);
+        CircleCollider2D col = enemy.GetComponent<CircleCollider2D>();
+        if (col)
+        {
+            enemyPos = col.ClosestPoint(transform.position);
+        }
+        else
+        {
+            BoxCollider2D boxCol = enemy.GetComponent<BoxCollider2D>();
+            if (boxCol)
+            {
+                enemyPos = boxCol.ClosestPoint(transform.position);
+            }
+        }
+
+        attackLocation = enemyPos;
     }
 
     public override void TakeDamage(float damage)

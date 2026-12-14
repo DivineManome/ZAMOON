@@ -85,18 +85,6 @@ public class MeleeEnemy : EnemyController
 
         if (_health <= 0) { return; }
 
-        Vector2 velocity = agent.velocity;
-        float speed = velocity.sqrMagnitude;
-
-        if (speed > 0)
-        {
-            animator.SetBool("IsMoving", true);
-        }
-        else
-        {
-            animator.SetBool("IsMoving", false);
-        }
-
         if (state == State.Patrol && player == null)
         {
             Patrol();
@@ -190,22 +178,35 @@ public class MeleeEnemy : EnemyController
     {
         if (_meleeTimer <= 0)
         {
-            Debug.Log("player attacking..");
-            float dist = Vector2.Distance(transform.position, player.position);
             if (_isAttacking)
-            {
-                attackRange.enabled = true;
-                _meleeTimer = 0.1f;
-                animator.SetBool("IsAttacking", true);
-                _isAttacking = true;
-
-            }
-            else
             {
                 attackRange.enabled = false;
                 _meleeTimer = 1.0f;
                 animator.SetBool("IsAttacking", false);
+                animator.SetBool("LookRight", false);
+                animator.SetBool("LookLeft", false);
+                animator.SetBool("LookFront", false);
                 _isAttacking = false;
+            }
+            else
+            {
+                attackRange.enabled = true;
+                _meleeTimer = 1.3f;
+                animator.SetBool("IsAttacking", true);
+                Vector2 dir = player.position - transform.position;
+                if (dir.x > 0.5)
+                {
+                    animator.SetBool("LookRight", true);
+                }
+                if (dir.x < -0.5)
+                {
+                    animator.SetBool("LookLeft", true);
+                }
+                else
+                {
+                    animator.SetBool("LookFront", true);
+                }
+                _isAttacking = true;
             }
         }
         else
