@@ -34,12 +34,12 @@ public class PlayerMovement_S : MainController
     [SerializeField] private Slider enemyHealthSlider;
     [SerializeField] private TMP_Text enemyName;
 
-
     [Header("Buddy")]
     [SerializeField] private BuddyController buddy;
 
     private Vector2 moveInput;
     private Vector2 lastDirection = Vector2.down;
+    private float _mouseAimX = 1f; // 1 = right of player, -1 = left of player (using float instead of a bool because animation blends cant blend a bool)
 
     private Animator animator;
 
@@ -74,7 +74,7 @@ public class PlayerMovement_S : MainController
     [SerializeField] Camera playerCamera;
     [SerializeField] UnityEngine.UI.Image takeDamageScreen;
 
-    void Start()
+    protected override void Start()
     {
         animator = GetComponent<Animator>();
         base.Start();
@@ -83,9 +83,11 @@ public class PlayerMovement_S : MainController
         staminaSlider.value = maxStamina;
         staminaSlider.minValue = 0;
         staminaSlider.maxValue = maxStamina;
+
+        animator.SetFloat("MouseAimX", _mouseAimX);
     }
 
-    void Update()
+    protected override void Update()
     {
         if (isStunned)
         {
@@ -298,6 +300,11 @@ public class PlayerMovement_S : MainController
             // set can fire to false and wait the attack timer
             canFire = !canFire;
             attackTimer = 1.0f;
+
+            Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            _mouseAimX = mouseWorldPos.x < transform.position.x ? -1f : 1f; // attack toward mouse postion: left = -1, right = 1
+            animator.SetFloat("MouseAimX", _mouseAimX);
+
             animator.SetBool("IsAttacking", true);
             // play animation here
             System.Action enemyTakeDamage = () =>

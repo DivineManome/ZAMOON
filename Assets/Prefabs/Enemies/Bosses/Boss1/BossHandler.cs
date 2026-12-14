@@ -1,24 +1,13 @@
 using DG.Tweening;
-using JetBrains.Annotations;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Runtime.CompilerServices;
-using TMPro;
-using TMPro.EditorUtilities;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.Controls;
-using UnityEngine.UI;
-using static UnityEditor.Experimental.GraphView.GraphView;
-using static UnityEngine.GraphicsBuffer;
 
 public class BossHandler : EnemyController
 {
     [SerializeField] private CircleCollider2D _collider;
     [SerializeField] private SpriteRenderer _spriteRenderer;
-    [SerializeField] private Transform _irisTransform;
 
     private BoxCollider2D _thisCollider;
     private float _timer;
@@ -29,12 +18,18 @@ public class BossHandler : EnemyController
 
     private int _bossAttackCount = 0;
 
+    [Header("Sprites / Animations")]
+    [SerializeField] private Transform _irisTransform;
+    [SerializeField] private float _maxIrisDistanceX = 5.7f;
+    [SerializeField] private float _maxIrisDistanceY = 1.1f;
+    [SerializeField] private float _maxIrisRotation = 20f;
+
     [Header("Jump Attack")]
     [SerializeField] private Sprite _spriteWhileJumping;
     private CircleCollider2D _jumpSpriteCollider;
     [SerializeField] private Sprite _originalSprite;
     [SerializeField] private SpriteRenderer _jumpSR;
-    [SerializeField] private UnityEngine.Color _spriteOrgColor;
+    [SerializeField] private Color _spriteOrgColor;
     [SerializeField] private float _followPlayerSpeed = 0.1f;
 
     [Header("Charge Attack")]
@@ -49,12 +44,9 @@ public class BossHandler : EnemyController
     [Header("Thorw Attack")]
     [SerializeField] private List<GameObject> _throwSwords;
     private List<Animator> _animators = new List<Animator>();
-    private List<bool> _throwSwordCanDamage;
     [SerializeField] private PolygonCollider2D _areaInsideSwords;
     List<Vector2> _points = new List<Vector2>();
     [SerializeField] LineRenderer _lr;
-    private int _swordCount = 0;
-    private bool _swordThrowComplete = false;
     private float _radiusOfTarget = 3f;
 
     public BuddyController buddyController = null;

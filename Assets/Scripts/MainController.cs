@@ -39,7 +39,7 @@ public class MainController : MonoBehaviour
         isTakingDamage = true;
     }
 
-    protected void Start()
+    protected virtual void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         healthSlider.value = maxHealth;
@@ -47,7 +47,7 @@ public class MainController : MonoBehaviour
         healthSlider.maxValue = maxHealth;
     }
 
-    protected void Update()
+    protected virtual void Update()
     {
         healthSlider.value = currentHealth;
     }
