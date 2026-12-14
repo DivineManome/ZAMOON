@@ -6,8 +6,20 @@ public class TerrainMap : MonoBehaviour
     public int width = 32;
     public int height = 32;
     public float pixelsPerTile = 32;
+    [Tooltip("Keeps the quad on whole world units so tile edges line up with Unity's grid.")]
+    public bool snapToGrid = true;
+
+    [Header("Expand map (tiles to add on each side)")]
+    public int addLeft;
+    public int addRight;
+    public int addUp;
+    public int addDown;
+    [Tooltip("Tick this to apply the numbers above. It unticks itself.")]
+    public bool expandNow;
 
     [HideInInspector] public byte[] ids;   // the map, saved with the scene
+    [HideInInspector] public Vector2Int origin; // tile position of the map's bottom-left corner (keeps shader details in place)
+    [HideInInspector] public int idsW, idsH; // size that 'ids' was saved at (so resizing can keep your painting)
 
     Texture2D map;
     Color32[] pixels;
@@ -31,14 +43,52 @@ public class TerrainMap : MonoBehaviour
 
     void Update()
     {
-        if (map == null) Refresh();
+        if (map == null || map.width != width || map.height != height) Refresh();
+        else SnapPosition();
     }
 
+    // The quad is centered on its position. With an even width the center must be on a whole unit,
+    // with an odd width on a half unit, otherwise tile edges drift off the grid.
+    void SnapPosition()
+    {
+        if (!snapToGrid) return;
+        Vector3 p = transform.position;
+        Vector3 q = new Vector3(SnapAxis(p.x, width), SnapAxis(p.y, height), p.z);
+        if (q != p) transform.position = q;
+    }
+
+    static float SnapAxis(float v, int size)
+    {
+        float half = (size % 2) * 0.5f;
+        return Mathf.Round(v - half) + half;
+    }
+
+#if UNITY_EDITOR
+    // Runs when you change Width / Height / Pixels Per Tile in the inspector.
+    void OnValidate()
+    {
+        width = Mathf.Max(1, width);
+        height = Mathf.Max(1, height);
+        UnityEditor.EditorApplication.delayCall += () =>
+        {
+            if (this == null) return;
+            if (expandNow)
+            {
+                expandNow = false;
+                UnityEditor.Undo.RecordObject(this, "Expand map");
+                UnityEditor.Undo.RecordObject(transform, "Expand map");
+                Expand(addLeft, addRight, addDown, addUp);
+                addLeft = addRight = addUp = addDown = 0;
+                UnityEditor.EditorUtility.SetDirty(this);
+            }
+            else Refresh();
+        };
+    }
+#endif
 
     public void Refresh()
     {
-        if (ids == null || ids.Length != width * height)
-            ids = new byte[width * height];
+        EnsureIds();
 
         if (map == null || map.width != width || map.height != height)
         {
@@ -60,10 +110,65 @@ public class TerrainMap : MonoBehaviour
         rend.GetPropertyBlock(block);
         block.SetTexture("_MapTex", map);
         block.SetVector("_MapSize", new Vector4(width, height, 0, 0));
+        block.SetVector("_Origin", new Vector4(origin.x, origin.y, 0, 0));
         block.SetFloat("_PPU", pixelsPerTile);
         rend.SetPropertyBlock(block);
 
+        SnapPosition();
+
+        // 1 tile = 1 world unit, so the quad is always exactly width x height units.
+        // Don't scale this object by hand.
         transform.localScale = new Vector3(width, height, 1);
+    }
+
+    // Makes sure 'ids' matches width x height. If you typed a new Width/Height directly,
+    // the old map stays put and the new space is added to the right / top.
+    void EnsureIds()
+    {
+        if (ids != null && ids.Length == width * height && idsW == width && idsH == height) return;
+        if (ids != null && idsW == 0 && idsH == 0 && ids.Length == width * height) { idsW = width; idsH = height; return; }
+        Resize(width, height, 0, 0);
+    }
+
+    // Add tiles on any side. Existing tiles do not move in the world.
+    public void Expand(int left, int right, int down, int up)
+    {
+        EnsureIds();
+        Resize(Mathf.Max(1, width + left + right), Mathf.Max(1, height + down + up), left, down);
+        Refresh();
+    }
+
+    // Copies the old map into a new one of size newW x newH. The old map's bottom-left tile
+    // lands at (offX, offY) in the new map, and the quad moves so every old tile stays in place.
+    void Resize(int newW, int newH, int offX, int offY)
+    {
+        var n = new byte[newW * newH];
+        int oldW = idsW, oldH = idsH;
+
+        if (ids != null && oldW > 0 && oldH > 0 && ids.Length == oldW * oldH)
+        {
+            for (int y = 0; y < oldH; y++)
+            {
+                int ny = y + offY;
+                if (ny < 0 || ny >= newH) continue;
+                for (int x = 0; x < oldW; x++)
+                {
+                    int nx = x + offX;
+                    if (nx < 0 || nx >= newW) continue;
+                    n[ny * newW + nx] = ids[y * oldW + x];
+                }
+            }
+
+            // keep old tiles at the same world position
+            Vector3 oldBL = transform.position - new Vector3(oldW / 2f, oldH / 2f, 0f);
+            Vector3 newBL = oldBL - new Vector3(offX, offY, 0f);
+            transform.position = newBL + new Vector3(newW / 2f, newH / 2f, 0f);
+            origin -= new Vector2Int(offX, offY);
+        }
+
+        ids = n;
+        idsW = width = newW;
+        idsH = height = newH;
     }
 
     public Vector2Int WorldToTile(Vector3 world)
