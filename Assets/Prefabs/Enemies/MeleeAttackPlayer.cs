@@ -6,11 +6,10 @@ public class MeleeAttackPlayer : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        Debug.Log(collision);
+        Debug.Log("Player?");
         MainController mainController = collision.gameObject.GetComponentInParent<MainController>();
-        if (mainController)
+        if (mainController && !mainController.CoolDown)
         {
-            Debug.Log("He is in range");
             mainController.TakeDamage(_damage);
         }
     }

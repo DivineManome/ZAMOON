@@ -12,7 +12,7 @@ public class MeleeEnemy : EnemyController
     public List<Transform> waypoints;
     [SerializeField] private PlayerMovement_S _player;
 
-    [SerializeField] private GameObject attackRange;
+    [SerializeField] private CircleCollider2D attackRange;
 
     private Animator animator;
 
@@ -25,7 +25,7 @@ public class MeleeEnemy : EnemyController
     public float chaseSpeed = 3.5f;
     public float waitAtWaypoint = 1.5f;
     public float maxRange = 3f; // the acceptable distance the player can be in
-    float stopDistance = 5f; // change according to how far you want the enemy to be against the player
+    float stopDistance = 1f; // change according to how far you want the enemy to be against the player
     private float attackTimer = 3.0f;
     private float _meleeTimer = 1.0f;
 
@@ -43,8 +43,8 @@ public class MeleeEnemy : EnemyController
 
     private void Awake()
     {
-        _itemDrop._type = (Item.Type)Random.Range(0, 2);
-        _itemDrop._level = Random.Range(1, 5);
+        _itemDrop.type = (Item.Type)Random.Range(0, 2);
+        _itemDrop.level = Random.Range(1, 5);
 
         agent = GetComponent<NavMeshAgent>();
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
@@ -139,6 +139,10 @@ public class MeleeEnemy : EnemyController
             {
                 AttackPlayer();
                 attackTimer = 3.0f;
+                if (dist > maxRange)
+                {
+                    state = State.Chase;
+                }
             }
         }
         else
@@ -187,17 +191,18 @@ public class MeleeEnemy : EnemyController
     {
         if (_meleeTimer <= 0)
         {
+            Debug.Log("player attacking..");
             float dist = Vector2.Distance(transform.position, player.position);
-            if (dist > maxRange) { return; }
             if (_isAttacking)
             {
-                attackRange.SetActive(true);
+                attackRange.enabled = true;
                 _meleeTimer = 0.1f;
                 animator.SetBool("IsAttacking", true);
+
             }
             else
             {
-                attackRange.SetActive(false);
+                attackRange.enabled = false;
                 _meleeTimer = 1.0f;
                 animator.SetBool("IsAttacking", false);
             }

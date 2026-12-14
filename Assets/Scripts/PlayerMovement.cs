@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
@@ -75,6 +76,7 @@ public class PlayerMovement_S : MainController
     [SerializeField] UnityEngine.UI.Image takeDamageScreen;
 
     [SerializeField] private GameObject _notifs;
+    [SerializeField] private InventorySystem _inventorySystem;
 
     protected override void Start()
     {
@@ -186,6 +188,7 @@ public class PlayerMovement_S : MainController
         yield return new WaitForSeconds(1);
 
         // end of function
+        Debug.Log("cool down is false");
         cooldown = false;
         isTakingDamage = false;
         playerCamera.transform.position = orgPosCam;
@@ -390,5 +393,28 @@ public class PlayerMovement_S : MainController
         parried = true;
         yield return new WaitForSeconds(duration);
         parried = false;
+    }
+
+    public void OpenInventory(InputAction.CallbackContext context)
+    {
+        if (_inventorySystem.GetCanvas.enabled)
+            _inventorySystem.CloseTab();
+        else
+            _inventorySystem.OpenTab();
+    }
+
+    public void AddToInventory(Item item)
+    {
+        Debug.Log("Added to inv");
+        _inventorySystem.AddItem(item);
+
+        _notifs.SetActive(true);
+
+        System.Action setActiveFalse = () =>
+        {
+            _notifs.SetActive(false);
+        };
+
+        StartCoroutine(Wait(3, setActiveFalse));
     }
 }
