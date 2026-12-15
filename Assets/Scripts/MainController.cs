@@ -15,6 +15,7 @@ public class MainController : MonoBehaviour
     public float Defense { get { return defense; } }
     [SerializeField] protected float attack = 0.0f;
     public float Attack { get { return attack; } }
+    public float CurrentHealth { get { return currentHealth; } }
 
     protected Rigidbody2D rb;
     protected bool cooldown = false;
@@ -23,6 +24,7 @@ public class MainController : MonoBehaviour
     protected bool isTakingDamage = false;
     public bool IsTakingDamage { get { return isTakingDamage; } }
 
+    private float _healthTimer = 0.5f;
 
     public virtual void Died()
     {
@@ -50,6 +52,15 @@ public class MainController : MonoBehaviour
 
     protected virtual void Update()
     {
+        if (currentHealth < maxHealth && _healthTimer <= 0)
+        {
+            currentHealth++;
+            _healthTimer = 0.5f;
+        }
+        else if (_healthTimer > 0)
+        {
+            _healthTimer -= Time.deltaTime;
+        }
         healthSlider.value = currentHealth;
     }
 }

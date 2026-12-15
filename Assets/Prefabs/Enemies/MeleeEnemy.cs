@@ -6,6 +6,7 @@ using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class MeleeEnemy : EnemyController
 {
@@ -13,11 +14,11 @@ public class MeleeEnemy : EnemyController
     [SerializeField] private PlayerMovement_S _player;
 
     [SerializeField] private CircleCollider2D attackRange;
+    [SerializeField] private Slider enemyHealthSlider;
 
     private Animator animator;
 
     private bool _isAttacking = false;
-    public bool IsAttacking { get { return _isAttacking; } }
 
     public float detectRadius = 20f;
     public float loseRadius = 20f;
@@ -44,7 +45,11 @@ public class MeleeEnemy : EnemyController
     private void Awake()
     {
         _itemDrop.type = (Item.Type)Random.Range(0, 2);
-        _itemDrop.level = Random.Range(1, 5);
+        _itemDrop.level = Random.Range(1, 2);
+
+        enemyHealthSlider.minValue = 0;
+        enemyHealthSlider.maxValue = _maxHealth;
+        enemyHealthSlider.value = _maxHealth;
 
         agent = GetComponent<NavMeshAgent>();
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
@@ -53,7 +58,7 @@ public class MeleeEnemy : EnemyController
         agent.speed = patrolSpeed;
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
-        name = "Bug #1";
+        name = "Bug #2";
 
         //if (player == null)
         //{
@@ -81,29 +86,27 @@ public class MeleeEnemy : EnemyController
     //-------------------------------------------------------------------------
     void Update()
     {
+        enemyHealthSlider.value = _health;
         if (!agent.isOnNavMesh || died) return;
         base.Update();
 
         if (_health <= 0) { return; }
-
-        Vector2 velocity = agent.velocity;
-        float speed = velocity.sqrMagnitude;
-
-        if (speed > 0)
-        {
-            animator.SetBool("IsMoving", true);
-        }
-        else
-        {
-            animator.SetBool("IsMoving", false);
-        }
-
         if (state == State.Patrol && player == null)
         {
             Patrol();
         }
         if (player)
         {
+            if (player.GetComponentInParent<PlayerMovement_S>())
+            {
+                _player = player.gameObject.GetComponentInParent<PlayerMovement_S>();
+            }
+            MainController mc = player.GetComponentInParent<MainController>();
+            if (mc && mc.CurrentHealth <= 0)
+            {
+                player = null;
+                return;
+            }
             _targetAttacking = player.gameObject;
             float dist = Vector2.Distance(transform.position, player.position);
             Vector3 dir = (transform.position - player.position).normalized;
@@ -119,6 +122,11 @@ public class MeleeEnemy : EnemyController
                 else
                 {
                     Patrol();
+                    if (_player && _player.enemies.Contains(this))
+                    {
+                        _player.enemies.Remove(this);
+                        _player = null;
+                    }
                 }
             }
             else if (state == State.Chase) // CHASE PART
@@ -128,6 +136,11 @@ public class MeleeEnemy : EnemyController
                     state = State.Patrol;
                     agent.speed = patrolSpeed;
                     GoToWaypoint();
+                    if (_player && _player.enemies.Contains(this))
+                    {
+                        _player.enemies.Remove(this);
+                        _player = null;
+                    }
                 }
                 else
                 {
@@ -191,20 +204,35 @@ public class MeleeEnemy : EnemyController
     {
         if (_meleeTimer <= 0)
         {
-            Debug.Log("player attacking..");
-            float dist = Vector2.Distance(transform.position, player.position);
             if (_isAttacking)
-            {
-                attackRange.enabled = true;
-                _meleeTimer = 0.1f;
-                animator.SetBool("IsAttacking", true);
-
-            }
-            else
             {
                 attackRange.enabled = false;
                 _meleeTimer = 1.0f;
                 animator.SetBool("IsAttacking", false);
+                animator.SetBool("LookRight", false);
+                animator.SetBool("LookLeft", false);
+                animator.SetBool("LookFront", false);
+                _isAttacking = false;
+            }
+            else
+            {
+                attackRange.enabled = true;
+                _meleeTimer = 1.3f;
+                animator.SetBool("IsAttacking", true);
+                Vector2 dir = player.position - transform.position;
+                if (dir.x > 0.5)
+                {
+                    animator.SetBool("LookRight", true);
+                }
+                if (dir.x < -0.5)
+                {
+                    animator.SetBool("LookLeft", true);
+                }
+                else
+                {
+                    animator.SetBool("LookFront", true);
+                }
+                _isAttacking = true;
             }
         }
         else
@@ -223,7 +251,11 @@ public class MeleeEnemy : EnemyController
 
     protected override void Died()
     {
-        _player.AddToInventory(_itemDrop);
-        StartCoroutine(Wait(3f, gameObject));
+        if (!hasGotDrop)
+        {
+            hasGotDrop = true;
+            _player.AddToInventory(_itemDrop);
+            StartCoroutine(Wait(3f, gameObject));
+        }
     }
 }

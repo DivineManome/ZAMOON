@@ -45,6 +45,7 @@ public class PlayerMovement_S : MainController
     private Animator animator;
 
     private bool isDashing = false;
+    public bool IsDashing { get { return isDashing; } }
     private Vector2 dashDirection;
     private float dashEndTime;
     private float attackTimer;
@@ -52,25 +53,23 @@ public class PlayerMovement_S : MainController
     private bool waitFinished = false;
     private bool isStunned = false;
 
+    public bool isAttacking = false;
+
     public bool IsStunned { get { return isStunned; } }
 
     [Header("Stamina")]
-    [SerializeField] private float maxStamina = 100.0f;
-    [SerializeField] private float currentStamina = 100.0f;
-    public float MaxStamina { get { return maxStamina; } }
+    public float maxStamina = 50.0f;
+    public float currentStamina = 50.0f;
     private float staminaTimer = 0.1f;
 
     [Header("Attack")]
     private bool canFire = false;
-    private bool inRange = false;
     private bool parried = false;
-    public bool InRange { set { inRange = value; } }
     public bool Parried { get { return parried; } }
     [SerializeField] private GameObject slashWave;
 
     [Header("Enemy Control")]
-    private EnemyController enemy;
-    public EnemyController Enemy { set { enemy = value; } }
+    public List<EnemyController> enemies = new List<EnemyController>();
 
     [SerializeField] Camera playerCamera;
     [SerializeField] UnityEngine.UI.Image takeDamageScreen;
@@ -78,12 +77,14 @@ public class PlayerMovement_S : MainController
     [SerializeField] private GameObject _notifs;
     [SerializeField] private InventorySystem _inventorySystem;
 
+    private UnityEngine.Color _spriteColor;
+
     protected override void Start()
     {
         animator = GetComponent<Animator>();
         base.Start();
-        attack = 10.0f;
-        defense = 2.0f;
+        attack = 5.0f;
+        defense = 0.0f;
         staminaSlider.value = maxStamina;
         staminaSlider.minValue = 0;
         staminaSlider.maxValue = maxStamina;
@@ -93,8 +94,10 @@ public class PlayerMovement_S : MainController
 
     protected override void Update()
     {
+        if (enemies.Count <= 0) { enemyCanvas.enabled = false; }
         if (isStunned)
         {
+            Debug.Log("Is stunned");
             StunnedSpriteAnim();
         }
         base.Update();
@@ -109,13 +112,10 @@ public class PlayerMovement_S : MainController
         }
         staminaSlider.value = currentStamina;
         healthDisplay.text = $"{currentHealth}/{maxHealth}";
-        if (enemy && enemy.GetDied) { enemyCanvas.enabled = false; }
-        if (enemyCanvas.enabled == true)
+        enemies.RemoveAll(x => x.Health <= 0);
+        if (enemyCanvas.enabled == true && enemies.Count > 0)
         {
-            enemyHealthSlider.minValue = 0;
-            enemyHealthSlider.maxValue = enemy.MaxHealth;
-            enemyHealthSlider.value = enemy.Health;
-            enemyName.text = enemy.name;
+            SetEnemyCanvasUp(enemies[0]);
         }
         else
         {
@@ -151,6 +151,7 @@ public class PlayerMovement_S : MainController
         {
             canFire = true;
             animator.SetBool("IsAttacking", false);
+            animator.SetBool("IsSlashing", false);
         }
 
         if (!canMove)
@@ -160,6 +161,14 @@ public class PlayerMovement_S : MainController
         }
 
         rb.linearVelocity = moveInput * moveSpeed;
+    }
+
+    public void SetEnemyCanvasUp(EnemyController enemy)
+    {
+        enemyHealthSlider.minValue = 0;
+        enemyHealthSlider.maxValue = enemy.MaxHealth;
+        enemyHealthSlider.value = enemy.Health;
+        enemyName.text = enemy.name;
     }
 
     public override void TakeDamage(float damage)
@@ -188,7 +197,6 @@ public class PlayerMovement_S : MainController
         yield return new WaitForSeconds(1);
 
         // end of function
-        Debug.Log("cool down is false");
         cooldown = false;
         isTakingDamage = false;
         playerCamera.transform.position = orgPosCam;
@@ -208,8 +216,10 @@ public class PlayerMovement_S : MainController
         else { currentHealth -= finalDamage; }
         canMove = false;
         cooldown = true;
-        UnityEngine.Color orgColor = new UnityEngine.Color(1f, 1f, 1f, 1f);
         isStunned = true;
+        animator.enabled = false;
+        UnityEngine.Color orgColor = new UnityEngine.Color(1f, 1f, 1f, 1f);
+        _spriteColor = orgColor;
         bool canTakeDamage = true;
         System.Action coolDownAction = () =>
         {
@@ -217,6 +227,7 @@ public class PlayerMovement_S : MainController
         };
         System.Action<UnityEngine.Color> enableMovement = (UnityEngine.Color color) =>
         {
+            animator.enabled = true;
             canMove = true;
             isStunned = false;
             spriteRenderer.color = color;
@@ -248,11 +259,14 @@ public class PlayerMovement_S : MainController
 
     public void StunnedSpriteAnim()
     {
-        UnityEngine.Color color = spriteRenderer.color;
+        UnityEngine.Color color = _spriteColor;
 
         color.a = Mathf.PingPong(Time.time * 10f, 1f);
 
-        spriteRenderer.color = color;
+        Debug.Log("Changing color to: " + color);
+
+        _spriteColor = color;
+        spriteRenderer.color = _spriteColor;
     }
 
     public void Move(InputAction.CallbackContext context)
@@ -314,11 +328,10 @@ public class PlayerMovement_S : MainController
             // play animation here
             System.Action enemyTakeDamage = () =>
             {
-                if (inRange)
+                if (enemies.Count > 0)
                 {
-                    enemy.TakeDamage(attack);
                     if (!enemyCanvas.enabled) { enemyCanvas.enabled = true; }
-                    Debug.Log("hit enemy");
+                    isAttacking = true;
                 }
             };
             StartCoroutine(Wait(0.5f, enemyTakeDamage));
@@ -351,10 +364,17 @@ public class PlayerMovement_S : MainController
             canFire = !canFire;
             attackTimer = .5f;
             // play animation here
-            GameObject cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
-            cloneSlash.SetActive(true);
-            Rigidbody2D rbSlash = cloneSlash.GetComponent<Rigidbody2D>();
-            rbSlash.linearVelocity = lastDirection * 10f;
+            animator.SetFloat("InputX", lastDirection.x);
+            Debug.Log("Last direction: " + lastDirection.x);
+            animator.SetBool("IsSlashing", true);
+            System.Action FireSlash = () =>
+            {
+                GameObject cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
+                cloneSlash.SetActive(true);
+                Rigidbody2D rbSlash = cloneSlash.GetComponent<Rigidbody2D>();
+                rbSlash.linearVelocity = lastDirection * 10f;
+            };
+            StartCoroutine(Wait(0.3f, FireSlash));
             // destory object in this script or in the collider script?
             //StartCoroutine(Wait(1, destroyObject));
         }
@@ -405,7 +425,6 @@ public class PlayerMovement_S : MainController
 
     public void AddToInventory(Item item)
     {
-        Debug.Log("Added to inv");
         _inventorySystem.AddItem(item);
 
         _notifs.SetActive(true);

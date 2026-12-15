@@ -36,14 +36,14 @@ public class InventorySystem : MonoBehaviour
         //{
         //    Item.Type randomType = (Item.Type)UnityEngine.Random.Range(0, 2);
         //    float randomLevel = UnityEngine.Random.Range(1, 3);
-        //    startItems[i]._type = randomType;
-        //    startItems[i]._level = randomLevel;
+        //    startItems[i].type = randomType;
+        //    startItems[i].level = randomLevel;
         //    AddItem(startItems[i]);
         //}
-        //for (int i = 0; i < _equipSlots.Length; i++)
-        //{
-        //    _equipSlots[i].Initialize(this);
-        //}
+        for (int i = 0; i < _equipSlots.Length; i++)
+        {
+            _equipSlots[i].Initialize(this);
+        }
         _playerController = GetComponentInParent<PlayerMovement_S>();
         if (_exitButton != null)
         {
@@ -56,14 +56,16 @@ public class InventorySystem : MonoBehaviour
     {
         _tempAtk = _playerController.Attack;
         _tempDef = _playerController.Defense;
-        _tempStamina = _playerController.MaxStamina;
+        _tempStamina = _playerController.maxStamina;
         _canvas.enabled = true;
         Time.timeScale = 0f;
+        UpdateText();
     }
 
     public void CloseTab()
     {
         _playerController.SetAllStats(_tempAtk, _tempDef, _tempStamina);
+        if (_tempStamina < _playerController.currentStamina) { _playerController.currentStamina = _tempStamina; }
         Time.timeScale = 1f;
         if (_canvas != null)
         {
@@ -80,6 +82,7 @@ public class InventorySystem : MonoBehaviour
 
     public void AddItem(Item itemPrefab)
     {
+
         _items.Add(itemPrefab.SpawnThisItem(this, _contentParent, itemPrefab.type, itemPrefab.level));
 
         SortByType();
