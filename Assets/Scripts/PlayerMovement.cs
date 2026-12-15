@@ -66,7 +66,7 @@ public class PlayerMovement_S : MainController
     private bool canFire = false;
     private bool parried = false;
     public bool Parried { get { return parried; } }
-    [SerializeField] private GameObject slashWave;
+    [SerializeField] private SlashDirection slashWave;
 
     [Header("Enemy Control")]
     public List<EnemyController> enemies = new List<EnemyController>();
@@ -220,7 +220,6 @@ public class PlayerMovement_S : MainController
         animator.enabled = false;
         UnityEngine.Color orgColor = new UnityEngine.Color(1f, 1f, 1f, 1f);
         _spriteColor = orgColor;
-        bool canTakeDamage = true;
         System.Action coolDownAction = () =>
         {
             cooldown = false;
@@ -365,14 +364,11 @@ public class PlayerMovement_S : MainController
             attackTimer = .5f;
             // play animation here
             animator.SetFloat("InputX", lastDirection.x);
-            Debug.Log("Last direction: " + lastDirection.x);
             animator.SetBool("IsSlashing", true);
             System.Action FireSlash = () =>
             {
-                GameObject cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
-                cloneSlash.SetActive(true);
-                Rigidbody2D rbSlash = cloneSlash.GetComponent<Rigidbody2D>();
-                rbSlash.linearVelocity = lastDirection * 10f;
+                SlashDirection cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
+                cloneSlash.Initialize(lastDirection * 10f);
             };
             StartCoroutine(Wait(0.3f, FireSlash));
             // destory object in this script or in the collider script?
