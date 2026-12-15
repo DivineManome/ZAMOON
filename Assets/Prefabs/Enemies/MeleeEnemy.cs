@@ -43,8 +43,8 @@ public class MeleeEnemy : EnemyController
 
     private void Awake()
     {
-        _itemDrop._type = (Item.Type)Random.Range(0, 2);
-        _itemDrop._level = Random.Range(1, 5);
+        //_itemDrop._type = (Item.Type)Random.Range(0, 2);
+        //_itemDrop._level = Random.Range(1, 5);
 
         agent = GetComponent<NavMeshAgent>();
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
@@ -218,7 +218,7 @@ public class MeleeEnemy : EnemyController
 
     protected override void Died()
     {
-        _player.AddToInventory(_itemDrop);
+        //_player.AddToInventory(_itemDrop);
         StartCoroutine(Wait(3f, gameObject));
     }
 }

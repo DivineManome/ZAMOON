@@ -235,7 +235,7 @@ public class ArcherEnemy : EnemyController
 
     protected override void Died()
     {
-        _player.AddToInventory(_itemDrop);
+        //_player.AddToInventory(_itemDrop);
         StartCoroutine(Wait(3f, gameObject));
     }
 }
