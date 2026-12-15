@@ -151,6 +151,7 @@ public class PlayerMovement_S : MainController
         {
             canFire = true;
             animator.SetBool("IsAttacking", false);
+            animator.SetBool("IsSlashing", false);
         }
 
         if (!canMove)
@@ -188,7 +189,6 @@ public class PlayerMovement_S : MainController
         yield return new WaitForSeconds(1);
 
         // end of function
-        Debug.Log("cool down is false");
         cooldown = false;
         isTakingDamage = false;
         playerCamera.transform.position = orgPosCam;
@@ -351,10 +351,17 @@ public class PlayerMovement_S : MainController
             canFire = !canFire;
             attackTimer = .5f;
             // play animation here
-            GameObject cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
-            cloneSlash.SetActive(true);
-            Rigidbody2D rbSlash = cloneSlash.GetComponent<Rigidbody2D>();
-            rbSlash.linearVelocity = lastDirection * 10f;
+            animator.SetFloat("InputX", lastDirection.x);
+            Debug.Log("Last direction: " + lastDirection.x);
+            animator.SetBool("IsSlashing", true);
+            System.Action FireSlash = () =>
+            {
+                GameObject cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
+                cloneSlash.SetActive(true);
+                Rigidbody2D rbSlash = cloneSlash.GetComponent<Rigidbody2D>();
+                rbSlash.linearVelocity = lastDirection * 10f;
+            };
+            StartCoroutine(Wait(0.3f, FireSlash));
             // destory object in this script or in the collider script?
             //StartCoroutine(Wait(1, destroyObject));
         }
