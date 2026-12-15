@@ -1,20 +1,16 @@
-// Custom/SimpleTerrain (compact). Tilemap in one quad; red channel = tile id: 0 Water, 1 Sand, 2 Dirt, 3 Grass, 4 Snow.
-// Pipeline: snap to pixel grid -> bilinear tile blend + noise wobble -> land/water -> snow -> grass overlay.
-// Dirt now has its own texture: light/dark patches, single-pixel specks and small pebbles.
-// _Origin: tile coordinate of the map's bottom-left corner. All noise/hash patterns are computed in these
-// "world" tile coordinates, so growing the map to the left/down doesn't reshuffle the existing details.
+// Custom/SimpleTerrain (compact). Tilemap in one quad; red channel = tile id: 0 Water, 1 Metal, 2 Dirt, 3 Grass.
+// Pipeline: snap to pixel grid -> bilinear tile blend + noise wobble -> land/water -> grass overlay.
+// Dirt has its own texture: light/dark patches, single-pixel specks and small pebbles.
+// Metal is a plated floor: seams, bevel lines, rivets, brushed streaks and grime.
 Shader "Custom/SimpleTerrain"
 {
     Properties
     {
         [HideInInspector] _MapTex ("Map", 2D) = "black" {}
         [HideInInspector] _MapSize ("Map Size", Vector) = (32,32,0,0)
-        [HideInInspector] _Origin ("Tile origin", Vector) = (0,0,0,0)
         [HideInInspector] _PPU ("Pixels per tile", Float) = 32
+        [HideInInspector] _C0 ("Water base (not used)", Color) = (0.06, 0.49, 0.67, 1)
         [Header(Borders)] _Wobble ("Border wobble", Float) = -0.05
-        _CornerSharp ("Corner sharpness (1 = round blobs, higher = blockier)", Range(1, 6)) = 2
-        _Warp ("Edge warp (tiles, 0 = off)", Range(0, 0.4)) = 0.12
-        _WarpScale ("Edge warp scale (higher = smaller wiggles)", Range(0.5, 8)) = 3
         [Space][Header(Grass edges)] _BottomWobble ("Grass bottom wobble (0 = flat)", Range(0,1)) = 0.38
         _ShadowSize ("Grass shadow base height (pixels)", Range(0,4)) = 1.23
         _ShadowSpike ("Grass shadow spike height (pixels)", Range(0,6)) = 1.84
@@ -36,6 +32,9 @@ Shader "Custom/SimpleTerrain"
         _DirtRagged ("Dirt patch edge raggedness", Range(0, 0.5)) = 0.15
         _DirtSpeck ("Dirt speck density (0 = none)", Range(0, 0.2)) = 0.06
         _PebbleDensity ("Pebble density (0 = none)", Range(0, 0.5)) = 0.18
+        [Space][Header(Metal floor)] _MetalPanel ("Metal panel size (pixels)", Range(8, 64)) = 32
+        _MetalGrime ("Metal grime amount", Range(0, 0.6)) = 0.25
+        [Toggle] _MetalRivets ("Metal rivets", Float) = 1
         [Space][Header(Water depth)] _DepthTop ("Water depth, top shore (tiles, 0 = off)", Range(0, 2)) = 0.5
         _DepthSide ("Water depth, sides (tiles, 0 = off)", Range(0, 2)) = 0
         _BankShadowSize ("Bank shadow under top shore (pixels, 0 = off)", Range(0, 8)) = 5
@@ -57,7 +56,12 @@ Shader "Custom/SimpleTerrain"
         _BankShadow ("Bank shadow on water", Color) = (0.09, 0.30, 0.36, 1)
         _EdgeColor ("Edge line", Color) = (0.69, 0.85, 0.89, 1)
         _RippleColor ("Ripple", Color) = (1, 1, 1, 1)
-        [Space][Header(Land colors)] _C1 ("Sand", Color) = (1, 0.95, 0.79, 1)
+        [Space][Header(Land colors)] _C1 ("Metal (main tone)", Color) = (0.74, 0.75, 0.65, 1)
+        _MetalDark ("Metal dark plate", Color) = (0.66, 0.67, 0.58, 1)
+        _MetalLight ("Metal light plate", Color) = (0.80, 0.81, 0.71, 1)
+        _MetalSeam ("Metal seam", Color) = (0.38, 0.40, 0.34, 1)
+        _MetalHighlight ("Metal bevel highlight", Color) = (0.88, 0.89, 0.80, 1)
+        _RivetColor ("Rivet", Color) = (0.94, 0.94, 0.89, 1)
         _C2 ("Dirt (main tone)", Color) = (0.45, 0.30, 0.18, 1)
         _DirtPatchDark ("Dirt patch dark", Color) = (0.40, 0.26, 0.15, 1)
         _DirtPatchLight ("Dirt patch light", Color) = (0.51, 0.35, 0.22, 1)
@@ -72,7 +76,6 @@ Shader "Custom/SimpleTerrain"
         _TuftLight ("Tuft light", Color) = (0.58, 0.65, 0.37, 1)
         _GrassLight ("Grass light (top rim, tips)", Color) = (0.50, 0.67, 0.29, 1)
         _GrassDark ("Grass dark (bottom shadow, blades)", Color) = (0.12, 0.34, 0.16, 1)
-        _C4 ("Snow", Color) = (0.95, 0.95, 0.95, 1)
     }
 
     SubShader
@@ -90,18 +93,19 @@ Shader "Custom/SimpleTerrain"
             SAMPLER(sampler_MapTex);
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _MapSize, _Origin;
-                float _CornerSharp, _Warp, _WarpScale;
+                float4 _MapTex_ST, _MapSize;
                 float _PPU, _Wobble, _BottomWobble, _ShadowSize, _ShadowSpike, _BladeLength, _TipChance;
                 float _PatchScale, _PatchStretch, _PatchDarkCut, _PatchLightCut, _PatchRagged, _PatchDrift, _TuftDensity, _PatchTips, _PatchNibs;
                 float _DirtPatchScale, _DirtPatchStretch, _DirtDarkCut, _DirtLightCut, _DirtRagged, _DirtSpeck, _PebbleDensity;
+                float _MetalPanel, _MetalGrime, _MetalRivets;
                 float _DepthTop, _DepthSide, _BankShadowSize, _EdgeLine, _TopEdgeLine, _EdgeLap, _EdgeLapSpeed;
                 float _RippleSpread, _RippleTrail, _RippleSpeed, _RippleOpen, _RippleShore;
                 float _WaveSpeed;
                 float _SideShadowSize, _ShadowWobble;
-                float4 _W0, _W1, _W2, _BankShadow, _EdgeColor, _RippleColor, _C1, _C2, _C3, _C4, _GrassLight, _GrassDark;
+                float4 _W0, _W1, _W2, _BankShadow, _EdgeColor, _RippleColor, _C0, _C1, _C2, _C3, _GrassLight, _GrassDark;
                 float4 _GrassPatchDark, _GrassPatchLight, _TuftDark, _TuftLight;
                 float4 _DirtPatchDark, _DirtPatchLight, _DirtSpeckDark, _DirtSpeckLight, _PebbleLight, _PebbleDark;
+                float4 _MetalDark, _MetalLight, _MetalSeam, _MetalHighlight, _RivetColor;
             CBUFFER_END
 
             struct Attributes { float4 pos : POSITION; float2 uv : TEXCOORD0; };
@@ -119,35 +123,22 @@ Shader "Custom/SimpleTerrain"
                 return lerp(lerp(hash21(i), hash21(i + float2(1,0)), f.x), lerp(hash21(i + float2(0,1)), hash21(i + float2(1,1)), f.x), f.y);
             }
 
-            // Tile id at integer WORLD tile coordinate c (the map's bottom-left tile sits at _Origin).
+            // Tile id at integer tile coordinate c.
             float tileId(float2 c)
             {
-                c = clamp(c - _Origin.xy, 0, _MapSize.xy - 1);
+                c = clamp(c, 0, _MapSize.xy - 1);
                 return round(SAMPLE_TEXTURE2D_LOD(_MapTex, sampler_MapTex, (c + 0.5) / _MapSize.xy, 0).r * 255.0);
             }
 
             // The 4 tiles around c: (x,y)=(c, c+1x), (z,w)=(c+1y, c+1x+1y)
             float4 tiles(float2 c) { return float4(tileId(c), tileId(c + float2(1,0)), tileId(c + float2(0,1)), tileId(c + float2(1,1))); }
 
-            // Bilinear blend. _CornerSharp > 1 narrows the blend zone, so corners get blockier instead of round arcs.
-            float bilin(float4 v, float2 f)
-            {
-                f = saturate((f - 0.5) * _CornerSharp + 0.5);
-                return lerp(lerp(v.x, v.y, f.x), lerp(v.z, v.w, f.x), f.y);
-            }
-
-            // Pushes a position around with noise so borders get irregular, organic wiggles.
-            // Every border test (land, grass, frag) goes through this, so they all agree.
-            float2 warp(float2 p)
-            {
-                float2 w = float2(vnoise(p * _WarpScale + 3.7), vnoise(p * _WarpScale + 11.3)) - 0.5;
-                return p + w * (2.0 * _Warp);
-            }
+            float bilin(float4 v, float2 f) { return lerp(lerp(v.x, v.y, f.x), lerp(v.z, v.w, f.x), f.y); }
 
             // True if p (tile units) is land. Same rule as the land/water test in frag().
             bool landAt(float2 p)
             {
-                float2 g = warp(p) - 0.5;
+                float2 g = p - 0.5;
                 return bilin((float4)(tiles(floor(g)) >= 1.0), frac(g)) + (vnoise(p * 2.5) - 0.5) * _Wobble > 0.5;
             }
 
@@ -173,7 +164,7 @@ Shader "Custom/SimpleTerrain"
             // Above 0.5 = grass. The BOTTOM edge is wobbled less so it stays flat-ish.
             float grassScore(float2 p)
             {
-                float2 g = warp(p) - 0.5;
+                float2 g = p - 0.5;
                 float4 t = (float4)(tiles(floor(g)) == 3.0);
                 float gy = (t.z + t.w - t.x - t.y) * 0.5, gx = abs((t.y + t.w - t.x - t.z) * 0.5);
                 bool bottomEdge = (gy > 0.0) && (gy > gx);
@@ -295,6 +286,51 @@ Shader "Custom/SimpleTerrain"
                 return col;
             }
 
+            // ---------- Metal floor ----------
+            // Square plates: dark seam on the left/bottom, light bevel inside it, rivets near the corners,
+            // plus brushed streaks, dithered grime and single-pixel specks.
+            float4 metalColor(float2 px)
+            {
+                float P = max(_MetalPanel, 8.0);
+                float2 id = floor(px / P);
+                float2 l = px - id * P;                       // pixel position inside the plate
+
+                // Per-plate tone (3 steps)
+                float tone = hash21(id + 5.7);
+                float4 col = tone < 0.25 ? _MetalDark : (tone > 0.75 ? _MetalLight : _C1);
+
+                // Brushed horizontal streaks
+                float streak = hash21(float2(floor(px.x / 5.0), px.y) + 19.3);
+                if (streak > 0.93) col = lerp(col, _MetalLight, 0.6);
+                else if (streak < 0.03) col = lerp(col, _MetalDark, 0.6);
+
+                // Grime: dithered dark stains following low-frequency noise
+                float grime = vnoise(px / P * 1.5 + 23.0);
+                if (grime < _MetalGrime && hash21(px + 2.1) > 0.5) col = _MetalDark;
+
+                // Single-pixel specks
+                float h = hash21(px + 8.8);
+                if (h < 0.015) col = _MetalDark;
+                else if (h > 0.99) col = _MetalLight;
+
+                // Seam + bevel
+                if (l.x < 1.0 || l.y < 1.0) col = _MetalSeam;
+                else if (l.x < 2.0 || l.y < 2.0) col = _MetalHighlight;
+
+                // Rivets: 2x2 light head with a dark shadow down-right, near each corner
+                if (_MetalRivets > 0.5)
+                {
+                    float ox = l.x < P * 0.5 ? 4.0 : P - 6.0;
+                    float oy = l.y < P * 0.5 ? 4.0 : P - 6.0;
+                    float2 rel = l - float2(ox, oy);
+                    if (rel.x >= 0.0 && rel.x <= 1.0 && rel.y >= 0.0 && rel.y <= 1.0)
+                        col = _RivetColor;
+                    else if (rel.x >= 1.0 && rel.x <= 2.0 && rel.y >= -1.0 && rel.y <= 0.0)
+                        col = _MetalSeam;
+                }
+                return col;
+            }
+
             // ---------- Water ripples ----------
             float ripple(float2 tp, float2 px)
             {
@@ -408,15 +444,14 @@ Shader "Custom/SimpleTerrain"
             // ---------- Fragment ----------
             float4 frag(Varyings i) : SV_Target
             {
-                // Snap to the virtual pixel grid. tp/px are in WORLD tile/pixel coordinates (map position + _Origin),
-                // so noise and hash patterns stay put when the map grows on the left/bottom.
-                float2 tp = i.uv * _MapSize.xy + _Origin.xy;
+                // Snap to the virtual pixel grid
+                float2 tp = i.uv * _MapSize.xy;
                 float2 px = floor(tp * _PPU);
                 tp = px / _PPU;
                 float pxi = 1.0 / _PPU;
 
                 // 4 surrounding tiles
-                float2 g = warp(tp) - 0.5, f = frac(g);
+                float2 g = tp - 0.5, f = frac(g);
                 float4 T = tiles(floor(g));
                 float n = vnoise(tp * 2.5) - 0.5;
 
@@ -426,37 +461,27 @@ Shader "Custom/SimpleTerrain"
 
                 // Per-terrain masks
                 float w1 = bilin((float4)(T == 1.0), f), w2 = bilin((float4)(T == 2.0), f);
-                float w3 = bilin((float4)(T == 3.0), f), w4 = bilin((float4)(T == 4.0), f);
+                float w3 = bilin((float4)(T == 3.0), f);
 
                 // Base color
                 float4 col;
                 if (isLand)
                 {
-                    if (w1 + w2 + w4 < 0.15 && w3 > 0.2) col = _C3;
+                    if (w1 + w2 < 0.15 && w3 > 0.2) col = _C3;
                     else
                     {
                         float sc1 = w1 + (vnoise(tp * 2.5 + 17.3) - 0.5) * _Wobble * 0.7;
                         float sc2 = w2 + (vnoise(tp * 2.5 + 31.7) - 0.5) * _Wobble * 0.7;
-                        float sc4 = w4 + (vnoise(tp * 2.5 + 53.1) - 0.5) * _Wobble * 0.7;
 
-                        // Pick the winning terrain (1 sand, 2 dirt, 4 snow)
-                        int kind = 1; float best = sc1;
-                        if (sc2 > best) { kind = 2; best = sc2; }
-                        if (sc4 > best) kind = 4;
-
-                        if (kind == 2) col = dirtColor(tp, px);
-                        else if (kind == 4) col = _C4;
-                        else col = _C1;
+                        // Pick the winning terrain (1 metal, 2 dirt)
+                        if (sc2 > sc1) col = dirtColor(tp, px);
+                        else col = metalColor(px);
                     }
                 }
                 else col = waterColor(tp, px, v1);
 
-                // Snow overlay
-                bool isSnow = (w4 + n * _Wobble) > 0.5;
-                if (isSnow) col = _C4;
-
                 // Grass overlay (only near grass tiles)
-                if (any(T == 3.0) && !isSnow)
+                if (any(T == 3.0))
                 {
                     bool isSolid = grassAt(tp);
                     bool aboveG = grassAt(tp + float2(0, pxi));
