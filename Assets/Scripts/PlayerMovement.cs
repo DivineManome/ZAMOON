@@ -16,6 +16,8 @@ public class PlayerMovement_S : MainController
     // PAUSE GAME
     public bool _isPaused = false;
 
+
+
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
     private bool canMove = true;
