@@ -9,9 +9,8 @@ public class EnemyController : MonoBehaviour
     [Header("Basic Stats")]
     [SerializeField] protected float _health;
     [SerializeField] protected float _maxHealth;
-    public bool _takingDamage = false;
     public bool _isImmuneToDamage = false;
-    protected float _takeDamageCount = 0.1f;
+    protected float _defense = 0.0f;
     //[SerializeField] protected string _name;
     public float Health { get { return _health; } }
     public float MaxHealth { get { return _maxHealth; } }
@@ -33,7 +32,11 @@ public class EnemyController : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        if (_takingDamage == false && _isImmuneToDamage == false) { _health -= damage; _takingDamage = true; _takeDamageCount = 0.1f; }
+        if (_isImmuneToDamage == false)
+        { 
+            if (damage - _defense <= 0) { return; }
+            _health = damage - _defense; 
+        }
     }
 
     protected virtual void Update()
@@ -46,8 +49,6 @@ public class EnemyController : MonoBehaviour
         {
             Died();
         }
-        if (_takeDamageCount <= 0) { _takingDamage = false; }
-        else { _takeDamageCount -= Time.deltaTime; }
     }
 
     protected virtual void Died() { }

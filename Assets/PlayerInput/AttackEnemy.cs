@@ -13,7 +13,8 @@ public class AttackEnemy : MonoBehaviour
             _player.isAttacking = false;
             for (int i = 0; i < _player.enemies.Count; i++)
             {
-                _player.enemies[i].TakeDamage(15);
+                Debug.Log(_player.enemies[i] + " is damaged");
+                _player.enemies[i].TakeDamage(_player.Attack);
             }
         }
     }
@@ -25,6 +26,7 @@ public class AttackEnemy : MonoBehaviour
         {
             if (!_player.enemies.Contains(enemyController))
             {
+                Debug.Log("Add boss");
                 _player.enemies.Add(enemyController);
             }
             return;
@@ -38,7 +40,7 @@ public class AttackEnemy : MonoBehaviour
     private void OnTriggerExit2D(Collider2D collision)
     {
         EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
-        if (enemyController)
+        if (enemyController && enemyController is not BossHandler)
         {
             if (_player.enemies.Contains(enemyController))
             {

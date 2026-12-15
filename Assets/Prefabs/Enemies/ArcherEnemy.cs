@@ -43,7 +43,7 @@ public class ArcherEnemy : EnemyController
     private void Awake()
     {
         _itemDrop.type = (Item.Type)Random.Range(0, 2);
-        _itemDrop.level = Random.Range(1, 5);
+        _itemDrop.level = Random.Range(1, 1);
 
         enemyHealthSlider.minValue = 0;
         enemyHealthSlider.maxValue = _maxHealth;
@@ -127,6 +127,12 @@ public class ArcherEnemy : EnemyController
             if (player.GetComponentInParent<PlayerMovement_S>())
             {
                 _player = player.gameObject.GetComponentInParent<PlayerMovement_S>();
+            }
+            MainController mc = player.GetComponentInParent<MainController>();
+            if (mc && mc.CurrentHealth <= 0)
+            {
+                player = null;
+                return;
             }
             _targetAttacking = player.gameObject;
             float dist = Vector2.Distance(transform.position, player.position);

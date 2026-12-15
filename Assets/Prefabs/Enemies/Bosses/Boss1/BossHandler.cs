@@ -15,7 +15,6 @@ public class BossHandler : EnemyController
     private AttackState _currentAttackState;
     public AttackState CurrentAttackState { get { return _currentAttackState; } }
     private BossPhase _currentBossPhase;
-    private float _currentbossphase;
 
     private int _bossAttackCount = 0;
 
@@ -41,6 +40,7 @@ public class BossHandler : EnemyController
 
     [Header("Close Range Attack")]
     [SerializeField] private Transform _closeAttackRadius;
+    CircleCollider2D closeRangeRad;
 
     [Header("Thorw Attack")]
     [SerializeField] private List<GameObject> _throwSwords;
@@ -67,9 +67,9 @@ public class BossHandler : EnemyController
 
     enum BossPhase
     {
-        MaxHP = 1000,
-        HalfHP = 500,
-        LastFight = 200,
+        MaxHP = 500,
+        HalfHP = 250,
+        LastFight = 100,
     }
 
     public void SetHealth(float value)
@@ -81,9 +81,10 @@ public class BossHandler : EnemyController
     {
         //Start up
         _thisCollider = GetComponent<BoxCollider2D>();
+        closeRangeRad = _closeAttackRadius.GetComponent<CircleCollider2D>();
         _jumpSpriteCollider = _jumpSR.gameObject.GetComponent<CircleCollider2D>();
-        _currentbossphase = _maxHealth;
-        _isImmuneToDamage = true;
+        _isImmuneToDamage = false;
+        _defense = 10.0f;
         name = "Moon #1";
 
         for (int i = 0; i < _throwSwords.Count; i++)
@@ -157,13 +158,13 @@ public class BossHandler : EnemyController
             sword.GetComponent<CollideAttack>().enabled = false;
         }
     }
-    
+
     protected override void Update()
     {
         base.Update();
 
         if (died || _targetAttacking == null) { return; }
-       
+
         MainController mainController = _targetAttacking.GetComponent<MainController>();
         if (!mainController) { return; }
         else { _mController = mainController; }
@@ -323,7 +324,7 @@ public class BossHandler : EnemyController
                 _bossAttackCount = 0;
                 return;
             }
-            
+
             Vector2 closestPoint = _collider.ClosestPoint(_targetAttacking.transform.position);
             float dist = Vector2.Distance(_targetAttacking.transform.position, closestPoint);
 
@@ -343,7 +344,6 @@ public class BossHandler : EnemyController
                 }
             }
             _bossAttackCount++;
-            Debug.Log(_bossAttackCount);
         }
         else
         {
@@ -384,6 +384,8 @@ public class BossHandler : EnemyController
                     //_thisCollider.isTrigger = false;
 
                     // new func
+                    _defense = 0.0f;
+                    closeRangeRad.enabled = true;
                     _jumpSpriteCollider.enabled = true;
                     _jumpSR.GetComponent<CircleCollider2D>().enabled = false;
                     _spriteRenderer.GetComponent<CircleCollider2D>().enabled = true;
@@ -530,7 +532,7 @@ public class BossHandler : EnemyController
             if (!_isScaling)
             {
                 _isScaling = true;
-                float speedOfWave = _currentBossPhase == BossPhase.HalfHP ? 0.3f : 0.5f;
+                float speedOfWave = _currentBossPhase == BossPhase.HalfHP ? 1.0f : 2.0f;
                 _wave.transform.DOScale(new Vector3(_waveRadius.transform.localScale.x, _waveRadius.transform.localScale.y, _wave.transform.localScale.z), speedOfWave).OnComplete(() =>
                 {
                     _wave.transform.localScale = _spriteRenderer.transform.parent.localScale;
@@ -649,6 +651,8 @@ public class BossHandler : EnemyController
 
     IEnumerator JumpFinished(float time)
     {
+        _defense = 5.0f;
+        closeRangeRad.enabled = false;
         float attackRange = 3f;
         if (Vector3.SqrMagnitude(_jumpSR.gameObject.transform.position - _targetAttacking.transform.position) < attackRange * attackRange)
         {

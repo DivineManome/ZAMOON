@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class WaveDamage : MonoBehaviour
 {
-    private void OnTriggerStay2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         MainController targetLookingAt = collision.gameObject.GetComponentInParent<MainController>();
         if (targetLookingAt != null)
@@ -13,7 +13,7 @@ public class WaveDamage : MonoBehaviour
             {
                 bc.TakeDamage(15);
             }
-            if (pc)
+            if (pc && !pc.IsDashing)
             {
                 pc.Stunned(15,2);
             }

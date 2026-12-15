@@ -1094,16 +1094,19 @@ MonoBehaviour:
   player: {fileID: 0}
   _health: 100
   _maxHealth: 100
-  _takingDamage: 0
   _isImmuneToDamage: 0
   attackRadius: {fileID: 2389148006996233396}
   _itemDrop: {fileID: 0}
-  waypoints: []
+  waypoints:
+  - {fileID: 5096113402448757258}
+  - {fileID: 1531599899016781697}
+  - {fileID: 463769257968935428}
+  - {fileID: 5829038913452176579}
   _player: {fileID: 0}
   attackRange: {fileID: 9140166964248802018}
   enemyHealthSlider: {fileID: 9061116017403489634}
-  detectRadius: 20
-  loseRadius: 20
+  detectRadius: 5
+  loseRadius: 10
   patrolSpeed: 1.5
   chaseSpeed: 3.5
   waitAtWaypoint: 1.5
@@ -1385,7 +1388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4eec184d4d2fcd4299fd1bf252f0664, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletDamage
-  _damage: 15
+  _damage: 5
 --- !u!1 &8144244876780320035
 GameObject:
   m_ObjectHideFlags: 0

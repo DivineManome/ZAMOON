@@ -12,7 +12,7 @@ public class CollideWithAttackablePlayer : MonoBehaviour
 
     private void Update()
     {
-        if (currentTarget != null)
+        if (currentTarget != null && currentTarget.CurrentHealth > 0)
         {
             enemyController.player = currentTarget.gameObject.transform;
         }

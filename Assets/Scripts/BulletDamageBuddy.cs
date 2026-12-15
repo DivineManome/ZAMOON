@@ -9,7 +9,7 @@ public class BulletDamageBuddy : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
-        if (enemyController && !enemyController._takingDamage)
+        if (enemyController)
         {
             enemyController.TakeDamage(_damage);
             if (_player.enemyCanvas.enabled != true && _player.enemies.Count <= 0)

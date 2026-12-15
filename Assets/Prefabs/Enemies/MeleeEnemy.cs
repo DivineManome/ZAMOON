@@ -45,7 +45,7 @@ public class MeleeEnemy : EnemyController
     private void Awake()
     {
         _itemDrop.type = (Item.Type)Random.Range(0, 2);
-        _itemDrop.level = Random.Range(1, 5);
+        _itemDrop.level = Random.Range(1, 2);
 
         enemyHealthSlider.minValue = 0;
         enemyHealthSlider.maxValue = _maxHealth;
@@ -91,16 +91,22 @@ public class MeleeEnemy : EnemyController
         base.Update();
 
         if (_health <= 0) { return; }
-        if (player.GetComponentInParent<PlayerMovement_S>())
-        {
-            _player = player.gameObject.GetComponentInParent<PlayerMovement_S>();
-        }
         if (state == State.Patrol && player == null)
         {
             Patrol();
         }
         if (player)
         {
+            if (player.GetComponentInParent<PlayerMovement_S>())
+            {
+                _player = player.gameObject.GetComponentInParent<PlayerMovement_S>();
+            }
+            MainController mc = player.GetComponentInParent<MainController>();
+            if (mc && mc.CurrentHealth <= 0)
+            {
+                player = null;
+                return;
+            }
             _targetAttacking = player.gameObject;
             float dist = Vector2.Distance(transform.position, player.position);
             Vector3 dir = (transform.position - player.position).normalized;

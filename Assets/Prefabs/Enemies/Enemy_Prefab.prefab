@@ -743,7 +743,6 @@ MonoBehaviour:
   player: {fileID: 0}
   _health: 100
   _maxHealth: 100
-  _takingDamage: 0
   _isImmuneToDamage: 0
   attackRadius: {fileID: 2389148006996233396}
   _itemDrop: {fileID: 0}
@@ -1218,7 +1217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4eec184d4d2fcd4299fd1bf252f0664, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletDamage
-  _damage: 15
+  _damage: 5
 --- !u!1 &8092472784653285375
 GameObject:
   m_ObjectHideFlags: 0

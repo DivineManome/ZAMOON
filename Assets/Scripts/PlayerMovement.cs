@@ -45,6 +45,7 @@ public class PlayerMovement_S : MainController
     private Animator animator;
 
     private bool isDashing = false;
+    public bool IsDashing { get { return isDashing; } }
     private Vector2 dashDirection;
     private float dashEndTime;
     private float attackTimer;
@@ -57,9 +58,8 @@ public class PlayerMovement_S : MainController
     public bool IsStunned { get { return isStunned; } }
 
     [Header("Stamina")]
-    [SerializeField] private float maxStamina = 100.0f;
-    [SerializeField] private float currentStamina = 100.0f;
-    public float MaxStamina { get { return maxStamina; } }
+    public float maxStamina = 50.0f;
+    public float currentStamina = 50.0f;
     private float staminaTimer = 0.1f;
 
     [Header("Attack")]
@@ -77,12 +77,14 @@ public class PlayerMovement_S : MainController
     [SerializeField] private GameObject _notifs;
     [SerializeField] private InventorySystem _inventorySystem;
 
+    private UnityEngine.Color _spriteColor;
+
     protected override void Start()
     {
         animator = GetComponent<Animator>();
         base.Start();
-        attack = 10.0f;
-        defense = 2.0f;
+        attack = 5.0f;
+        defense = 0.0f;
         staminaSlider.value = maxStamina;
         staminaSlider.minValue = 0;
         staminaSlider.maxValue = maxStamina;
@@ -95,6 +97,7 @@ public class PlayerMovement_S : MainController
         if (enemies.Count <= 0) { enemyCanvas.enabled = false; }
         if (isStunned)
         {
+            Debug.Log("Is stunned");
             StunnedSpriteAnim();
         }
         base.Update();
@@ -109,6 +112,7 @@ public class PlayerMovement_S : MainController
         }
         staminaSlider.value = currentStamina;
         healthDisplay.text = $"{currentHealth}/{maxHealth}";
+        enemies.RemoveAll(x => x.Health <= 0);
         if (enemyCanvas.enabled == true && enemies.Count > 0)
         {
             SetEnemyCanvasUp(enemies[0]);
@@ -212,8 +216,10 @@ public class PlayerMovement_S : MainController
         else { currentHealth -= finalDamage; }
         canMove = false;
         cooldown = true;
-        UnityEngine.Color orgColor = new UnityEngine.Color(1f, 1f, 1f, 1f);
         isStunned = true;
+        animator.enabled = false;
+        UnityEngine.Color orgColor = new UnityEngine.Color(1f, 1f, 1f, 1f);
+        _spriteColor = orgColor;
         bool canTakeDamage = true;
         System.Action coolDownAction = () =>
         {
@@ -221,6 +227,7 @@ public class PlayerMovement_S : MainController
         };
         System.Action<UnityEngine.Color> enableMovement = (UnityEngine.Color color) =>
         {
+            animator.enabled = true;
             canMove = true;
             isStunned = false;
             spriteRenderer.color = color;
@@ -252,11 +259,14 @@ public class PlayerMovement_S : MainController
 
     public void StunnedSpriteAnim()
     {
-        UnityEngine.Color color = spriteRenderer.color;
+        UnityEngine.Color color = _spriteColor;
 
         color.a = Mathf.PingPong(Time.time * 10f, 1f);
 
-        spriteRenderer.color = color;
+        Debug.Log("Changing color to: " + color);
+
+        _spriteColor = color;
+        spriteRenderer.color = _spriteColor;
     }
 
     public void Move(InputAction.CallbackContext context)
