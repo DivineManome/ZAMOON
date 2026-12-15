@@ -1,6 +1,5 @@
 using UnityEngine;
 
-// Tile ids: 0 Water, 1 Metal, 2 Dirt, 3 Grass
 [ExecuteAlways]
 public class TerrainMap : MonoBehaviour
 {
@@ -203,7 +202,6 @@ public class TerrainMap : MonoBehaviour
         Refresh();
     }
 
-    // Random map using ids 0-3 (water, metal, dirt, grass).
     public void Randomize()
     {
         float offset = Random.Range(0f, 1000f);
@@ -212,7 +210,7 @@ public class TerrainMap : MonoBehaviour
             {
                 float n = Mathf.PerlinNoise(x * 0.15f + offset, y * 0.15f + offset);
                 n = Mathf.Clamp01((n - 0.25f) / 0.5f);
-                ids[y * width + x] = (byte)Mathf.Min(Mathf.FloorToInt(n * 4f), 3);
+                ids[y * width + x] = (byte)Mathf.Min(Mathf.FloorToInt(n * 5f), 4);
             }
         Refresh();
     }
