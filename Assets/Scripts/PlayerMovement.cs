@@ -2,14 +2,10 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Runtime.CompilerServices;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using static UnityEditor.PlayerSettings;
 
 public class PlayerMovement_S : MainController
 {
@@ -79,6 +75,8 @@ public class PlayerMovement_S : MainController
 
     private UnityEngine.Color _spriteColor;
 
+    public event Action PlayerDied; // thrown when died, used by UIManager for showing death screen
+
     protected override void Start()
     {
         animator = GetComponent<Animator>();
@@ -97,7 +95,7 @@ public class PlayerMovement_S : MainController
         if (enemies.Count <= 0) { enemyCanvas.enabled = false; }
         if (isStunned)
         {
-            Debug.Log("Is stunned");
+            // Debug.Log("Is stunned");
             StunnedSpriteAnim();
         }
         base.Update();
@@ -204,10 +202,17 @@ public class PlayerMovement_S : MainController
 
     public override void Died()
     {
-        currentHealth = maxHealth;
         rb.linearVelocity = Vector2.zero;
         isDashing = false;
         animator.SetBool("IsDashing", false);
+
+        PlayerDied?.Invoke();
+    }
+
+    public void Respawn()
+    {
+        Debug.Log($"Respawning from {transform.position} to {CheckpointManager.Instance.RespawnPoint}");
+        currentHealth = maxHealth;
         transform.position = CheckpointManager.Instance.RespawnPoint;
     }
 
@@ -266,7 +271,7 @@ public class PlayerMovement_S : MainController
 
         color.a = Mathf.PingPong(Time.time * 10f, 1f);
 
-        Debug.Log("Changing color to: " + color);
+        //Debug.Log("Changing color to: " + color);
 
         _spriteColor = color;
         spriteRenderer.color = _spriteColor;
