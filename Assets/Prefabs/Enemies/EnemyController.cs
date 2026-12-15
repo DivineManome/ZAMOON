@@ -35,7 +35,7 @@ public class EnemyController : MonoBehaviour
         if (_isImmuneToDamage == false)
         { 
             if (damage - _defense <= 0) { return; }
-            _health = damage - _defense; 
+            _health -= damage - _defense; 
         }
     }
 
