@@ -1,15 +1,21 @@
-using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 public class AttackEnemy : MonoBehaviour
 {
     [SerializeField] private PlayerMovement_S _player;
-    private EnemyController _currentEnemyController;
 
-    private void Awake()
+    void Update()
     {
-        _currentEnemyController = GetComponent<EnemyController>();
+        if (_player.isAttacking)
+        {
+            _player.isAttacking = false;
+            for (int i = 0; i < _player.enemies.Count; i++)
+            {
+                _player.enemies[i].TakeDamage(15);
+            }
+        }
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -17,10 +23,9 @@ public class AttackEnemy : MonoBehaviour
         EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
         if (enemyController)
         {
-            _player.InRange = true;
-            if (enemyController != _currentEnemyController && _player.enemy == null)
+            if (!_player.enemies.Contains(enemyController))
             {
-                _player.enemy = enemyController;
+                _player.enemies.Add(enemyController);
             }
             return;
         }
@@ -32,6 +37,14 @@ public class AttackEnemy : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        _player.InRange = false;
+        EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
+        if (enemyController)
+        {
+            if (_player.enemies.Contains(enemyController))
+            {
+                _player.enemies.Remove(enemyController);
+            }
+            return;
+        }
     }
 }

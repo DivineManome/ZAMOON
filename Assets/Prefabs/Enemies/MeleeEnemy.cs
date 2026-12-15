@@ -58,7 +58,7 @@ public class MeleeEnemy : EnemyController
         agent.speed = patrolSpeed;
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
-        name = "Bug #1";
+        name = "Bug #2";
 
         //if (player == null)
         //{
@@ -86,11 +86,15 @@ public class MeleeEnemy : EnemyController
     //-------------------------------------------------------------------------
     void Update()
     {
+        enemyHealthSlider.value = _health;
         if (!agent.isOnNavMesh || died) return;
         base.Update();
 
         if (_health <= 0) { return; }
-
+        if (player.GetComponentInParent<PlayerMovement_S>())
+        {
+            _player = player.gameObject.GetComponentInParent<PlayerMovement_S>();
+        }
         if (state == State.Patrol && player == null)
         {
             Patrol();
@@ -112,6 +116,11 @@ public class MeleeEnemy : EnemyController
                 else
                 {
                     Patrol();
+                    if (_player && _player.enemies.Contains(this))
+                    {
+                        _player.enemies.Remove(this);
+                        _player = null;
+                    }
                 }
             }
             else if (state == State.Chase) // CHASE PART
@@ -121,7 +130,11 @@ public class MeleeEnemy : EnemyController
                     state = State.Patrol;
                     agent.speed = patrolSpeed;
                     GoToWaypoint();
-                    _player = null;
+                    if (_player && _player.enemies.Contains(this))
+                    {
+                        _player.enemies.Remove(this);
+                        _player = null;
+                    }
                 }
                 else
                 {
@@ -143,7 +156,6 @@ public class MeleeEnemy : EnemyController
         {
             Patrol();
         }
-        enemyHealthSlider.value = _health;
     }
 
     //-------------------------------------------------------------------------

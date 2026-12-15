@@ -52,6 +52,8 @@ public class PlayerMovement_S : MainController
     private bool waitFinished = false;
     private bool isStunned = false;
 
+    public bool isAttacking = false;
+
     public bool IsStunned { get { return isStunned; } }
 
     [Header("Stamina")]
@@ -62,14 +64,12 @@ public class PlayerMovement_S : MainController
 
     [Header("Attack")]
     private bool canFire = false;
-    private bool inRange = false;
     private bool parried = false;
-    public bool InRange { set { inRange = value; } }
     public bool Parried { get { return parried; } }
     [SerializeField] private GameObject slashWave;
 
     [Header("Enemy Control")]
-    public EnemyController enemy;
+    public List<EnemyController> enemies = new List<EnemyController>();
 
     [SerializeField] Camera playerCamera;
     [SerializeField] UnityEngine.UI.Image takeDamageScreen;
@@ -92,7 +92,7 @@ public class PlayerMovement_S : MainController
 
     protected override void Update()
     {
-        if (enemy == null) { enemyCanvas.enabled = false; }
+        if (enemies.Count <= 0) { enemyCanvas.enabled = false; }
         if (isStunned)
         {
             StunnedSpriteAnim();
@@ -109,13 +109,9 @@ public class PlayerMovement_S : MainController
         }
         staminaSlider.value = currentStamina;
         healthDisplay.text = $"{currentHealth}/{maxHealth}";
-        if (enemy && enemy.GetDied) { enemyCanvas.enabled = false; }
-        if (enemyCanvas.enabled == true)
+        if (enemyCanvas.enabled == true && enemies.Count > 0)
         {
-            enemyHealthSlider.minValue = 0;
-            enemyHealthSlider.maxValue = enemy.MaxHealth;
-            enemyHealthSlider.value = enemy.Health;
-            enemyName.text = enemy.name;
+            SetEnemyCanvasUp(enemies[0]);
         }
         else
         {
@@ -161,6 +157,14 @@ public class PlayerMovement_S : MainController
         }
 
         rb.linearVelocity = moveInput * moveSpeed;
+    }
+
+    public void SetEnemyCanvasUp(EnemyController enemy)
+    {
+        enemyHealthSlider.minValue = 0;
+        enemyHealthSlider.maxValue = enemy.MaxHealth;
+        enemyHealthSlider.value = enemy.Health;
+        enemyName.text = enemy.name;
     }
 
     public override void TakeDamage(float damage)
@@ -314,11 +318,10 @@ public class PlayerMovement_S : MainController
             // play animation here
             System.Action enemyTakeDamage = () =>
             {
-                if (inRange)
+                if (enemies.Count > 0)
                 {
-                    enemy.TakeDamage(attack);
                     if (!enemyCanvas.enabled) { enemyCanvas.enabled = true; }
-                    Debug.Log("hit enemy");
+                    isAttacking = true;
                 }
             };
             StartCoroutine(Wait(0.5f, enemyTakeDamage));

@@ -84,10 +84,27 @@ public class ArcherEnemy : EnemyController
     //-------------------------------------------------------------------------
     void Update()
     {
-        if (!agent.isOnNavMesh || died) return;
+        enemyHealthSlider.value = _health;
+        if (!agent.isOnNavMesh || died)
+        {
+            if (_player && _player.enemies.Contains(this))
+            {
+                _player.enemies.Remove(this);
+                _player = null;
+            }
+            return;
+        }
         base.Update();
 
-        if (_health <= 0) { return; }
+        if (_health <= 0)
+        {
+            if (_player && _player.enemies.Contains(this))
+            {
+                _player.enemies.Remove(this);
+                _player = null;
+            }
+            return; 
+        }
 
         Vector2 velocity = agent.velocity;
         float speed = velocity.sqrMagnitude;
@@ -109,7 +126,7 @@ public class ArcherEnemy : EnemyController
         {
             if (player.GetComponentInParent<PlayerMovement_S>())
             {
-                _player = player.GetComponentInParent<PlayerMovement_S>();
+                _player = player.gameObject.GetComponentInParent<PlayerMovement_S>();
             }
             _targetAttacking = player.gameObject;
             float dist = Vector2.Distance(transform.position, player.position);
@@ -126,10 +143,9 @@ public class ArcherEnemy : EnemyController
                 else
                 {
                     Patrol();
-                    if (_player)
+                    if (_player && _player.enemies.Contains(this))
                     {
-                        Debug.Log("Lost player");
-                        _player.enemy = null;
+                        _player.enemies.Remove(this);
                         _player = null;
                     }
                 }
@@ -142,10 +158,9 @@ public class ArcherEnemy : EnemyController
                     state = State.Patrol;
                     agent.speed = patrolSpeed;
                     GoToWaypoint();
-                    if (_player)
+                    if (_player && _player.enemies.Contains(this))
                     {
-                        Debug.Log("Lost player");
-                        _player.enemy = null;
+                        _player.enemies.Remove(this);
                         _player = null;
                     }
                 }
@@ -187,7 +202,6 @@ public class ArcherEnemy : EnemyController
         {
             Patrol();
         }
-        enemyHealthSlider.value = _health;
     }
 
     //-------------------------------------------------------------------------
