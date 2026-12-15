@@ -418,8 +418,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHandler
   player: {fileID: 0}
-  _health: 500
-  _maxHealth: 500
+  _health: 1000
+  _maxHealth: 1000
+  _takingDamage: 0
   _isImmuneToDamage: 0
   attackRadius: {fileID: 2576128814744891537}
   _itemDrop: {fileID: 0}
@@ -1693,7 +1694,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6074830840978791475}
   m_Layer: 0
-  m_Name: Iris_Transform
+  m_Name: Iris_Pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

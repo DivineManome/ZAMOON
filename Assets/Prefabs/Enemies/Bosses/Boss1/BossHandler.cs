@@ -19,10 +19,10 @@ public class BossHandler : EnemyController
     private int _bossAttackCount = 0;
 
     [Header("Sprites / Animations")]
-    [SerializeField] private Transform _irisTransform;
-    [SerializeField] private float _maxIrisDistanceX = 5.7f;
-    [SerializeField] private float _maxIrisDistanceY = 1.1f;
-    [SerializeField] private float _maxIrisRotation = 20f;
+    [SerializeField] private Transform _irisPivot;
+    [SerializeField] private float _maxIrisDistanceX = 2.8f;
+    [SerializeField] private float _maxIrisDistanceY = 0.64f;
+    [SerializeField] private float _maxIrisRotation = 60f;
 
     [Header("Jump Attack")]
     [SerializeField] private Sprite _spriteWhileJumping;
@@ -113,6 +113,7 @@ public class BossHandler : EnemyController
             _jumpSpriteCollider.enabled = false;
             _collider.enabled = false;
             _spriteRenderer.enabled = false;
+             _irisPivot.gameObject.SetActive(false);
             Debug.Log("Boss cannot take damage now");
             _timer = 5.0f;
         }
@@ -295,14 +296,18 @@ public class BossHandler : EnemyController
 
     private void LookAtTarget() // boss moves the iris transform so the eyeball is looking at its target
     {
-        if (_targetAttacking == null) { return; }
+        if (_irisPivot == null || _targetAttacking == null) { return; }
 
-        Vector2 direction = _targetAttacking.transform.position - _irisTransform.position;
+        Vector3 eyeCenter = _irisPivot.parent.position;
+        Vector2 direction = _targetAttacking.transform.position - eyeCenter;
+        
+        float angle = Vector2.SignedAngle(Vector2.down, direction); // 0 = below, positive = right, negative = left
 
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg; // gets angle of the direction in ungabunga radians,
-                                                                             // then converts to english degrees
+        float anglePercent = Mathf.Clamp(angle / _maxIrisRotation, -1f, 1f); // finds what percent of the way to the max angle,
+                                                                             // clamped to 1 so it cant go over _maxIrisRotation (60 degrees)
 
-        _irisTransform.rotation = Quaternion.Euler(0f, 0f, angle);
+        _irisPivot.localPosition = new Vector3(anglePercent * _maxIrisDistanceX,                 // slides the iris the percent of the max distance
+                                               Mathf.Abs(anglePercent) * _maxIrisDistanceY, 0f); // raised the iris a tiny bit to match the bow of the track
     }
 
     private void FindNewAttackState()
@@ -394,6 +399,7 @@ public class BossHandler : EnemyController
                     _timer = 0.5f;
                     _jumpSR.gameObject.SetActive(false);
                     _spriteRenderer.enabled = true;
+                    _irisPivot.gameObject.SetActive(true);
                     _isImmuneToDamage = true;
                     break;
                 }
