@@ -5,9 +5,9 @@ public class StartButton : MonoBehaviour
 {
     Button _startButton;
 
-    void Awake()
+    void Start()
     {
         _startButton = GetComponent<Button>();
-        _startButton.onClick.AddListener(StartSceneEventManager.Instance.StartGame);
+        _startButton.onClick.AddListener(StartSceneEventManage.Instance.StartGame);
     }
 }

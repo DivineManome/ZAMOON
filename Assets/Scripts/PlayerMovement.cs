@@ -97,12 +97,14 @@ public class PlayerMovement_S : MainController
     protected override void Update()
     {
         if (enemies.Count <= 0) { enemyCanvas.enabled = false; }
+        healthDisplay.text = $"{currentHealth}/{maxHealth}";
+        if (currentHealth <= 0) { Died(); healthSlider.value = currentHealth; return; }
+        base.Update();
         if (isStunned)
         {
             Debug.Log("Is stunned");
             StunnedSpriteAnim();
         }
-        base.Update();
         if (currentStamina < maxStamina && staminaTimer <= 0)
         {
             currentStamina++;
@@ -113,7 +115,6 @@ public class PlayerMovement_S : MainController
             staminaTimer -= Time.deltaTime;
         }
         staminaSlider.value = currentStamina;
-        healthDisplay.text = $"{currentHealth}/{maxHealth}";
         enemies.RemoveAll(x => x.Health <= 0);
         if (enemyCanvas.enabled == true && enemies.Count > 0)
         {

@@ -24,7 +24,7 @@ public class MainController : MonoBehaviour
     protected bool isTakingDamage = false;
     public bool IsTakingDamage { get { return isTakingDamage; } }
 
-    private float _healthTimer = 0.5f;
+    private float _healthTimer = 2.0f;
 
     public virtual void Died()
     {
@@ -55,7 +55,7 @@ public class MainController : MonoBehaviour
         if (currentHealth < maxHealth && _healthTimer <= 0)
         {
             currentHealth++;
-            _healthTimer = 0.5f;
+            _healthTimer = 2.0f;
         }
         else if (_healthTimer > 0)
         {

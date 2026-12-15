@@ -135,6 +135,7 @@ public class BossHandler : EnemyController
         {
             _currentAttackState = AttackState.CloseRange;
             _timer = 1.0f;
+            _wave.SetActive(true);
         }
     },
     //{ AttackState.Dash, () =>
@@ -168,8 +169,7 @@ public class BossHandler : EnemyController
 
         MainController mainController = _targetAttacking.GetComponent<MainController>();
         if (!mainController) { return; }
-        else { _mController = mainController; }
-        if (_mController is not PlayerMovement_S playermovement)
+        if (_mController is not PlayerMovement_S playermovement || playermovement.CurrentHealth <= 0)
         {
             _targetAttacking = null;
             return;
@@ -389,7 +389,7 @@ public class BossHandler : EnemyController
                     //_thisCollider.isTrigger = false;
 
                     // new func
-                    _defense = 0.0f;
+                    _defense = 5.0f;
                     closeRangeRad.enabled = true;
                     _jumpSpriteCollider.enabled = true;
                     _jumpSR.GetComponent<CircleCollider2D>().enabled = false;
@@ -405,6 +405,7 @@ public class BossHandler : EnemyController
                 }
             case AttackState.Wave:
                 {
+                    _wave.SetActive(false);
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
                     _attackCount = 0;
@@ -414,6 +415,7 @@ public class BossHandler : EnemyController
             case AttackState.CloseRange:
                 {
                     _wave.transform.localScale = _spriteRenderer.transform.parent.localScale;
+                    _wave.SetActive(false);
                     _health -= 10;
                     _currentAttackState = AttackState.Nothing;
                     _timerFinished = false;
@@ -440,6 +442,7 @@ public class BossHandler : EnemyController
                     for (int i = 0; i < _throwSwords.Count; i++)
                     {
                         _throwSwords[i].transform.position = transform.position;
+                        _throwSwords[i].SetActive(false);
                     }
                     _timer = 0.5f;
                     break;
@@ -501,6 +504,7 @@ public class BossHandler : EnemyController
         }
         if (_timer <= 0.0f)
         {
+            _throwSwords[_attackCount].SetActive(true);
             Vector3 randomPos = _targetAttacking.transform.position + new Vector3(UnityEngine.Random.Range(-_radiusOfTarget, _radiusOfTarget), UnityEngine.Random.Range(-_radiusOfTarget, _radiusOfTarget), 0);
             if (_attackCount == 2)
             {
@@ -657,7 +661,7 @@ public class BossHandler : EnemyController
 
     IEnumerator JumpFinished(float time)
     {
-        _defense = 5.0f;
+        _defense = 0.0f;
         closeRangeRad.enabled = false;
         float attackRange = 3f;
         if (Vector3.SqrMagnitude(_jumpSR.gameObject.transform.position - _targetAttacking.transform.position) < attackRange * attackRange)
