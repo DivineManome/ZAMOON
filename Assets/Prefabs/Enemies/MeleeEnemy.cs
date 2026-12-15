@@ -6,6 +6,7 @@ using Unity.VisualScripting;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class MeleeEnemy : EnemyController
 {
@@ -13,6 +14,7 @@ public class MeleeEnemy : EnemyController
     [SerializeField] private PlayerMovement_S _player;
 
     [SerializeField] private CircleCollider2D attackRange;
+    [SerializeField] private Slider enemyHealthSlider;
 
     private Animator animator;
 
@@ -44,6 +46,10 @@ public class MeleeEnemy : EnemyController
     {
         _itemDrop.type = (Item.Type)Random.Range(0, 2);
         _itemDrop.level = Random.Range(1, 5);
+
+        enemyHealthSlider.minValue = 0;
+        enemyHealthSlider.maxValue = _maxHealth;
+        enemyHealthSlider.value = _maxHealth;
 
         agent = GetComponent<NavMeshAgent>();
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
@@ -115,6 +121,7 @@ public class MeleeEnemy : EnemyController
                     state = State.Patrol;
                     agent.speed = patrolSpeed;
                     GoToWaypoint();
+                    _player = null;
                 }
                 else
                 {
@@ -136,6 +143,7 @@ public class MeleeEnemy : EnemyController
         {
             Patrol();
         }
+        enemyHealthSlider.value = _health;
     }
 
     //-------------------------------------------------------------------------

@@ -13,7 +13,10 @@ public class BulletDamageBuddy : MonoBehaviour
         {
             enemyController.TakeDamage(_damage);
             if (_player.enemyCanvas.enabled != true) { _player.enemyCanvas.enabled = true; }
-            _player.Enemy = enemyController;
+            if (_player.enemy == null)
+            {
+                _player.enemy = enemyController;
+            }
             //if (gameObject.GetComponent<SpriteRenderer>())
             //{
             //    Destroy(gameObject.GetComponent<SpriteRenderer>());

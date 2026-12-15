@@ -25,7 +25,10 @@ public class SlashDamage : MonoBehaviour
         if (enemyController)
         {
             if (_player.enemyCanvas.enabled == false) { _player.enemyCanvas.enabled = true; }
-            _player.Enemy = enemyController;
+            if (_player.enemy == null)
+            {
+                _player.enemy = enemyController;
+            }
             enemyController.TakeDamage(_player.Attack);
             Destroy(gameObject);
         }

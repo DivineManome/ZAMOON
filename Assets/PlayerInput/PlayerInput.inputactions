@@ -288,7 +288,7 @@
                 {
                     "name": "",
                     "id": "0b1f94c3-a0f1-4c03-98da-e3ab47ec8c1c",
-                    "path": "<Keyboard>/space",
+                    "path": "<Keyboard>/shift",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -299,7 +299,7 @@
                 {
                     "name": "",
                     "id": "41e0a15a-f31f-4667-977e-ec2e25b2b3bb",
-                    "path": "<Keyboard>/v",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",

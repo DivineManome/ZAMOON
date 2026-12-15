@@ -5,12 +5,15 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class ArcherEnemy : EnemyController
 {
     public List<Transform> waypoints;
     [SerializeField] private GameObject bullet;
     [SerializeField] private PlayerMovement_S _player;
+
+    [SerializeField] private Slider enemyHealthSlider;
 
     private Animator animator;
 
@@ -41,6 +44,10 @@ public class ArcherEnemy : EnemyController
     {
         _itemDrop.type = (Item.Type)Random.Range(0, 2);
         _itemDrop.level = Random.Range(1, 5);
+
+        enemyHealthSlider.minValue = 0;
+        enemyHealthSlider.maxValue = _maxHealth;
+        enemyHealthSlider.value = _maxHealth;
 
         agent = GetComponent<NavMeshAgent>();
         agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
@@ -100,6 +107,10 @@ public class ArcherEnemy : EnemyController
         }
         if (player)
         {
+            if (player.GetComponentInParent<PlayerMovement_S>())
+            {
+                _player = player.GetComponentInParent<PlayerMovement_S>();
+            }
             _targetAttacking = player.gameObject;
             float dist = Vector2.Distance(transform.position, player.position);
             Vector3 dir = (transform.position - player.position).normalized;
@@ -115,15 +126,28 @@ public class ArcherEnemy : EnemyController
                 else
                 {
                     Patrol();
+                    if (_player)
+                    {
+                        Debug.Log("Lost player");
+                        _player.enemy = null;
+                        _player = null;
+                    }
                 }
             }
             else if (state == State.Chase) // CHASE PART
             {
                 if (dist > loseRadius)
                 {
+                    // lose player?
                     state = State.Patrol;
                     agent.speed = patrolSpeed;
                     GoToWaypoint();
+                    if (_player)
+                    {
+                        Debug.Log("Lost player");
+                        _player.enemy = null;
+                        _player = null;
+                    }
                 }
                 else
                 {
@@ -163,6 +187,7 @@ public class ArcherEnemy : EnemyController
         {
             Patrol();
         }
+        enemyHealthSlider.value = _health;
     }
 
     //-------------------------------------------------------------------------

@@ -69,8 +69,7 @@ public class PlayerMovement_S : MainController
     [SerializeField] private GameObject slashWave;
 
     [Header("Enemy Control")]
-    private EnemyController enemy;
-    public EnemyController Enemy { set { enemy = value; } }
+    public EnemyController enemy;
 
     [SerializeField] Camera playerCamera;
     [SerializeField] UnityEngine.UI.Image takeDamageScreen;
@@ -93,6 +92,7 @@ public class PlayerMovement_S : MainController
 
     protected override void Update()
     {
+        if (enemy == null) { enemyCanvas.enabled = false; }
         if (isStunned)
         {
             StunnedSpriteAnim();

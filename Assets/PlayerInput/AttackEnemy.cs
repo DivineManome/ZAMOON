@@ -18,9 +18,9 @@ public class AttackEnemy : MonoBehaviour
         if (enemyController)
         {
             _player.InRange = true;
-            if (enemyController != _currentEnemyController)
+            if (enemyController != _currentEnemyController && _player.enemy == null)
             {
-                _player.Enemy = enemyController;
+                _player.enemy = enemyController;
             }
             return;
         }
