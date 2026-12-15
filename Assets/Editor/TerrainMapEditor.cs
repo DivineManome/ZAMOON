@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEditor;
 
@@ -12,10 +11,9 @@ public class TerrainMapEditor : Editor
     static readonly string[] names =
     {
         "1  Water",
-        "2  Sand",
+        "2  Metal",
         "3  Dirt",
-        "4  Grass",
-        "5  Snow"
+        "4  Grass"
     };
 
     void OnEnable()
@@ -56,7 +54,7 @@ public class TerrainMapEditor : Editor
             "Scene View controls:\n" +
             "Left click / drag = paint\n" +
             "Shift + click = water\n" +
-            "Keys 1-5 = select terrain\n" +
+            "Keys 1-4 = select terrain\n" +
             "Alt + drag = move camera",
             MessageType.Info
         );
@@ -106,7 +104,7 @@ public class TerrainMapEditor : Editor
         if (e.type == EventType.KeyDown)
         {
             if (e.keyCode >= KeyCode.Alpha1 &&
-                e.keyCode <= KeyCode.Alpha5)
+                e.keyCode <= KeyCode.Alpha4)
             {
                 selected = e.keyCode - KeyCode.Alpha1;
                 e.Use();

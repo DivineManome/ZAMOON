@@ -88,6 +88,8 @@ Shader "Custom/SimpleTerrain"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl"
 
             TEXTURE2D(_MapTex);
             SAMPLER(sampler_MapTex);
@@ -109,9 +111,20 @@ Shader "Custom/SimpleTerrain"
             CBUFFER_END
 
             struct Attributes { float4 pos : POSITION; float2 uv : TEXCOORD0; };
-            struct Varyings   { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
+            struct Varyings   { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; half2 lightingUV : TEXCOORD1; };
 
-            Varyings vert(Attributes v) { Varyings o; o.pos = TransformObjectToHClip(v.pos.xyz); o.uv = v.uv; return o; }
+            // (The 2D light textures are declared by CombinedShapeLightShared.hlsl, included below.)
+
+            Varyings vert(Attributes v)
+            {
+                Varyings o = (Varyings)0;
+                o.pos = TransformObjectToHClip(v.pos.xyz);
+                o.uv = v.uv;
+                o.lightingUV = half2(ComputeScreenPos(o.pos / o.pos.w).xy);
+                return o;
+            }
+
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/CombinedShapeLightShared.hlsl"
 
             // ---------- Utilities ----------
             float hash21(float2 p) { p = frac(p * float2(123.34, 456.21)); p += dot(p, p + 45.32); return frac(p.x * p.y); }
@@ -442,7 +455,7 @@ Shader "Custom/SimpleTerrain"
             }
 
             // ---------- Fragment ----------
-            float4 frag(Varyings i) : SV_Target
+            float4 terrainColor(Varyings i)
             {
                 // Snap to the virtual pixel grid
                 float2 tp = i.uv * _MapSize.xy;
@@ -541,6 +554,17 @@ Shader "Custom/SimpleTerrain"
                     }
                 }
                 return col;
+            }
+
+            // Applies the 2D lights (Light 2D components) to the terrain color.
+            float4 frag(Varyings i) : SV_Target
+            {
+                float4 c = terrainColor(i);
+                SurfaceData2D surfaceData;
+                InputData2D inputData;
+                InitializeSurfaceData(c.rgb, 1.0, surfaceData);
+                InitializeInputData(i.uv, i.lightingUV, inputData);
+                return CombinedShapeLightShared(surfaceData, inputData);
             }
             ENDHLSL
         }

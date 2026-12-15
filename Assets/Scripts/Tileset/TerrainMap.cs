@@ -26,6 +26,12 @@ public class TerrainMap : MonoBehaviour
     Color32[] pixels;
     MaterialPropertyBlock block;
 
+    // Shared with ReflectionSprite.shader so reflections can tell which pixels are metal.
+    static readonly int MapTexId = Shader.PropertyToID("_TerrainMapTex");
+    static readonly int MapSizeId = Shader.PropertyToID("_TerrainMapSize");
+    static readonly int BottomLeftId = Shader.PropertyToID("_TerrainBL");
+    static readonly int ParamsId = Shader.PropertyToID("_TerrainParams");
+
     void OnEnable()
     {
         Refresh();
@@ -45,7 +51,26 @@ public class TerrainMap : MonoBehaviour
     void Update()
     {
         if (map == null || map.width != width || map.height != height) Refresh();
-        else SnapPosition();
+        else { SnapPosition(); PushGlobals(); }
+    }
+
+    // Publishes the map to all shaders (the quad can move, so this runs every frame).
+    void PushGlobals()
+    {
+        if (map == null) return;
+        float wobble = -0.05f, bottomWobble = 0.38f;
+        var rend = GetComponent<MeshRenderer>();
+        var mat = rend != null ? rend.sharedMaterial : null;
+        if (mat != null)
+        {
+            if (mat.HasProperty("_Wobble")) wobble = mat.GetFloat("_Wobble");
+            if (mat.HasProperty("_BottomWobble")) bottomWobble = mat.GetFloat("_BottomWobble");
+        }
+        Vector3 p = transform.position;
+        Shader.SetGlobalTexture(MapTexId, map);
+        Shader.SetGlobalVector(MapSizeId, new Vector4(width, height, 0, 0));
+        Shader.SetGlobalVector(BottomLeftId, new Vector4(p.x - width / 2f, p.y - height / 2f, 0, 0));
+        Shader.SetGlobalVector(ParamsId, new Vector4(wobble, bottomWobble, pixelsPerTile, 0));
     }
 
     // The quad is centered on its position. With an even width the center must be on a whole unit,
@@ -120,6 +145,8 @@ public class TerrainMap : MonoBehaviour
         // 1 tile = 1 world unit, so the quad is always exactly width x height units.
         // Don't scale this object by hand.
         transform.localScale = new Vector3(width, height, 1);
+
+        PushGlobals();
     }
 
     // Makes sure 'ids' matches width x height. If you typed a new Width/Height directly,
