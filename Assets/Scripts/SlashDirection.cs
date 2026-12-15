@@ -5,6 +5,9 @@ public class SlashDirection : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer mySprite;
 
+    private PlayerMovement_S _player;
+    public PlayerMovement_S Player => _player;
+
     [SerializeField] private Sprite[] sprites;
 
     void Awake()
@@ -13,8 +16,9 @@ public class SlashDirection : MonoBehaviour
         mySprite = GetComponent<SpriteRenderer>();
     }
 
-    public void Initialize(Vector2 velocity)
+    public void Initialize(Vector2 velocity, PlayerMovement_S player)
     {
+        _player = player;
         rb.linearVelocity = velocity;
         if (Mathf.Abs(velocity.x) >= Mathf.Abs(velocity.y))
         {

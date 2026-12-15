@@ -1,11 +1,15 @@
 using UnityEngine;
-using static UnityEditor.Experimental.GraphView.GraphView;
 using System.Collections;
 
 public class SlashDamage : MonoBehaviour
 {
-    [SerializeField] private PlayerMovement_S _player;
-    private float _timer = 5.0f;
+    private PlayerMovement_S _player;
+    private float _timer = 2.0f;
+
+    void Start()
+    {
+        _player = GetComponent<SlashDirection>().Player;
+    }
 
     void Update()
     {
@@ -24,6 +28,7 @@ public class SlashDamage : MonoBehaviour
         EnemyController enemyController = collision.GetComponentInParent<EnemyController>();
         if (enemyController)
         {
+            Debug.Log("enemy hit");
             if (_player.enemyCanvas.enabled != true && _player.enemies.Count <= 0)
             {
                 _player.SetEnemyCanvasUp(enemyController);

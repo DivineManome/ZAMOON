@@ -371,7 +371,7 @@ public class PlayerMovement_S : MainController
             System.Action FireSlash = () =>
             {
                 SlashDirection cloneSlash = Instantiate(slashWave, transform.position, Quaternion.identity);
-                cloneSlash.Initialize(lastDirection * 10f);
+                cloneSlash.Initialize(lastDirection * 10f, this);
             };
             StartCoroutine(Wait(0.3f, FireSlash));
             // destory object in this script or in the collider script?

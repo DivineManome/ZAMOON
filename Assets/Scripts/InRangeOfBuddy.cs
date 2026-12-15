@@ -11,7 +11,7 @@ public class InRangeOfBuddy : MonoBehaviour
 
     private void Update()
     {
-        if (buddyController.buddyState == BuddyController.BuddyState.Traveled || buddyController.buddyState == BuddyController.BuddyState.OnPlayer || currentEnemy.Health <= 0)
+        if (buddyController.buddyState == BuddyController.BuddyState.Traveled || buddyController.buddyState == BuddyController.BuddyState.OnPlayer || (currentEnemy && currentEnemy.Health <= 0))
         {
             currentEnemy = null;
             buddyController.AttackLocation = gameObject.transform.position;
