@@ -204,7 +204,11 @@ public class PlayerMovement_S : MainController
 
     public override void Died()
     {
-        base.Died();
+        currentHealth = maxHealth;
+        rb.linearVelocity = Vector2.zero;
+        isDashing = false;
+        animator.SetBool("IsDashing", false);
+        transform.position = CheckpointManager.Instance.RespawnPoint;
     }
 
     public void Stunned(float damage, float duration)
