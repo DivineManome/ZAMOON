@@ -63,7 +63,10 @@ public class ArcherEnemy : EnemyController
         //    GameObject ply = GameObject.FindWithTag("Player");
         //    if (ply != null) player = ply.transform;
         //}
+    }
 
+    private void Start()
+    {
         // Save the waypoint positions as coordinates so it doesn't matter that the waypoints are children of this object.
         foreach (Transform wp in waypoints)
         {
