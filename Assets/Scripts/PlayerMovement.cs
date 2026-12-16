@@ -13,7 +13,8 @@ public class PlayerMovement_S : MainController
     // PAUSE GAME
     public bool _isPaused = false;
 
-
+    public AudioSource audioSource;
+    public AudioClip sfxClip;
 
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
@@ -342,6 +343,7 @@ public class PlayerMovement_S : MainController
             // play animation here
             System.Action enemyTakeDamage = () =>
             {
+                audioSource.PlayOneShot(sfxClip);
                 if (enemies.Count > 0)
                 {
                     if (!enemyCanvas.enabled) { enemyCanvas.enabled = true; }
