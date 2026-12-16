@@ -2,6 +2,7 @@ using System.Reflection.Metadata.Ecma335;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System;
 
 public class EnemyController : MonoBehaviour
 {
@@ -30,6 +31,10 @@ public class EnemyController : MonoBehaviour
 
     public GameObject SetTargetAttacking { set { _targetAttacking = value; } }
 
+
+    public event Action EnemyDied;
+    private bool _deathEventSent = false;
+
     public void TakeDamage(float damage)
     {
         if (_isImmuneToDamage == false)
@@ -47,9 +52,17 @@ public class EnemyController : MonoBehaviour
         }
         if (_health <= 0)
         {
+            if (!_deathEventSent)
+            {
+                _deathEventSent = true;
+                EnemyDied?.Invoke();
+            }
             Died();
         }
     }
 
-    protected virtual void Died() { }
+    protected virtual void Died() 
+    { 
+    
+    }
 }

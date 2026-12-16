@@ -854,7 +854,7 @@ MonoBehaviour:
   _maxHealth: 100
   _isImmuneToDamage: 0
   attackRadius: {fileID: 2389148006996233396}
-  _itemDrop: {fileID: 0}
+  _itemDrop: {fileID: 2051693524393902499, guid: 149d7356d65109e4bb252f9acb04d740, type: 3}
   waypoints:
   - {fileID: 5096113402448757258}
   - {fileID: 1531599899016781697}
