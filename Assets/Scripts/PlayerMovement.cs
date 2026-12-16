@@ -154,6 +154,7 @@ public class PlayerMovement_S : MainController
         }
         if (!canFire && attackTimer <= 0)
         {
+            Debug.Log("attackTimer is true");
             canFire = true;
             animator.SetBool("IsAttacking", false);
             animator.SetBool("IsSlashing", false);
@@ -350,6 +351,10 @@ public class PlayerMovement_S : MainController
                 }
             };
             StartCoroutine(Wait(0.5f, enemyTakeDamage));
+        }
+        else
+        {
+            Debug.Log(canFire + ": can fire\n" + isStunned + ": is stunned");
         }
     }
 
