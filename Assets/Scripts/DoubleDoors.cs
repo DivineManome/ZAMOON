@@ -8,6 +8,9 @@ public class DoubleDoors : MonoBehaviour
     [SerializeField] private SpriteRenderer _leftDoorRenderer;
     [SerializeField] private SpriteRenderer _rightDoorRenderer;
 
+    [Header("")]
+    [SerializeField] private EnemyController _enemyKilledToUnlock; // only used for the two locked doors
+
     [Header("Sprites")]
     [SerializeField] private Sprite _lockedSprite;
     [SerializeField] private Sprite _unlockedSprite;
@@ -23,6 +26,12 @@ public class DoubleDoors : MonoBehaviour
     private void Awake()
     {
         UpdateSprites();
+        if (_enemyKilledToUnlock != null) { _enemyKilledToUnlock.EnemyDied += Unlock; }
+    }
+
+    private void OnDestroy()
+    {
+        if (_enemyKilledToUnlock != null) { _enemyKilledToUnlock.EnemyDied -= Unlock; }
     }
 
     private void Update()

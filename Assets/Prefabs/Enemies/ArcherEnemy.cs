@@ -67,6 +67,8 @@ public class ArcherEnemy : EnemyController
 
     private void Start()
     {
+        _player = GameObject.FindWithTag("Player").GetComponent<PlayerMovement_S>();
+
         // Save the waypoint positions as coordinates so it doesn't matter that the waypoints are children of this object.
         foreach (Transform wp in waypoints)
         {

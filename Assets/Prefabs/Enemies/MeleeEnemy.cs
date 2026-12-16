@@ -79,6 +79,11 @@ public class MeleeEnemy : EnemyController
         GoToWaypoint();
     }
 
+    private void Start()
+    {
+        _player = GameObject.FindWithTag("Player").GetComponent<PlayerMovement_S>();
+    }
+
     //-------------------------------------------------------------------------
     void Update()
     {
