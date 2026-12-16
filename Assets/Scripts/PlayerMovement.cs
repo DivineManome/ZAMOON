@@ -313,11 +313,11 @@ public class PlayerMovement_S : MainController
         // Block the dash if we're already dashing, or the cooldown hasn't finished
         if (isDashing || Time.time < nextDashTime) return;
 
-        if (currentStamina < 10f) { return; }
+        if (currentStamina < 20f) { return; }
 
         // if the player is pressing a direction, use it; otherwise use the last direction they faced.
         // (condition ? valueIfTrue : valueIfFalse is a one-line if/else)
-        currentStamina -= 10f;
+        currentStamina -= 20f;
         dashDirection = moveInput != Vector2.zero ? moveInput.normalized : lastDirection;
         animator.SetBool("IsDashing", true);
         isDashing = true;
@@ -352,10 +352,6 @@ public class PlayerMovement_S : MainController
             };
             StartCoroutine(Wait(0.5f, enemyTakeDamage));
         }
-        else
-        {
-            Debug.Log(canFire + ": can fire\n" + isStunned + ": is stunned");
-        }
     }
 
     public void SetAllStats(float _attack, float _defense, float _stamina)
@@ -378,8 +374,8 @@ public class PlayerMovement_S : MainController
     {
         if (canFire && !isStunned)
         {
-            if (currentStamina < 15f) { return; }
-            currentStamina -= 15f;
+            if (currentStamina < 25f) { return; }
+            currentStamina -= 25f;
             // set can fire to false and wait the attack timer
             canFire = !canFire;
             attackTimer = .5f;
