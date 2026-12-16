@@ -2,6 +2,7 @@ using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -103,12 +104,15 @@ public class PlayerMovement_S : MainController
             // Debug.Log("Is stunned");
             StunnedSpriteAnim();
         }
-        if (currentStamina < maxStamina && staminaTimer <= 0)
+        if (staminaTimer <= 0)
         {
-            currentStamina++;
-            staminaTimer = 0.1f;
+            if (currentStamina < maxStamina)
+            {
+                currentStamina++;
+                staminaTimer = 0.1f;
+            }
         }
-        else if (staminaTimer > 0)
+        else
         {
             staminaTimer -= Time.deltaTime;
         }
