@@ -207,6 +207,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6055715213347056607, guid: fca9ef30dc392c74eb9db60afd1ef304, type: 3}
+      propertyPath: _health
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 6055715213347056607, guid: fca9ef30dc392c74eb9db60afd1ef304, type: 3}
+      propertyPath: _maxHealth
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 6387095800884803911, guid: fca9ef30dc392c74eb9db60afd1ef304, type: 3}
       propertyPath: m_Name
       value: Enemy_Prefab (4)
@@ -4722,6 +4730,14 @@ PrefabInstance:
     - target: {fileID: 6387095800884803911, guid: 2d160c34c85005f45aec62360f18e5f5, type: 3}
       propertyPath: m_Name
       value: Enemy2_Prefab (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7106557304500544332, guid: 2d160c34c85005f45aec62360f18e5f5, type: 3}
+      propertyPath: _health
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7106557304500544332, guid: 2d160c34c85005f45aec62360f18e5f5, type: 3}
+      propertyPath: _maxHealth
+      value: 50
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45845,7 +45861,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5048091657437600334, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 414055.44
+      value: 455781.72
       objectReference: {fileID: 0}
     - target: {fileID: 5104566183046986249, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_AnchorMax.x

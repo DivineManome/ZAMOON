@@ -85,7 +85,7 @@ public class PlayerMovement_S : MainController
     {
         animator = GetComponent<Animator>();
         base.Start();
-        attack = 60.0f;
+        attack = 30.0f;
         defense = 0.0f;
         staminaSlider.value = maxStamina;
         staminaSlider.minValue = 0;
