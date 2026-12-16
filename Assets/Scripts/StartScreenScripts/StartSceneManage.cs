@@ -9,7 +9,10 @@ public class StartSceneEventManage : MonoBehaviour
     public static StartSceneEventManage Instance;
 
     public event Action e_GameStarted;
-    private string _nextScene = "Game";
+    public event Action<bool> e_OpenSettings;
+    private string _nextScene = "BeginArea";
+
+    private bool _isOpen = false;
 
     private void Awake()
     {
@@ -20,6 +23,12 @@ public class StartSceneEventManage : MonoBehaviour
     {
         e_GameStarted?.Invoke();
         StartCoroutine(LoadNextScene());
+    }
+
+    public void OpenCloseSettings()
+    {
+        _isOpen = !_isOpen;
+        e_OpenSettings?.Invoke(_isOpen);
     }
 
     private IEnumerator LoadNextScene()

@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/StartScreen.unity
     guid: 0c98cb1024944ca489b423cb6a4de436
   - enabled: 1
-    path: Assets/Scenes/Game.unity
-    guid: 025a36238488185499e7756e94dabd06
+    path: Assets/Scenes/BeginArea.unity
+    guid: a3aca713ec4753140928c5feaed33b9d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
