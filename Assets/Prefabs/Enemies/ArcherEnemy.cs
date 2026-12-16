@@ -9,6 +9,8 @@ using UnityEngine.UI;
 
 public class ArcherEnemy : EnemyController
 {
+    public AudioSource audioSource;
+    public AudioClip sfxClip;
     public List<Transform> waypoints;
     [SerializeField] private GameObject bullet;
     [SerializeField] private PlayerMovement_S _player;
@@ -255,6 +257,7 @@ public class ArcherEnemy : EnemyController
     {
         if (bulletTimer <= 0)
         {
+            audioSource.PlayOneShot(sfxClip);
             float dist = Vector2.Distance(transform.position, player.position);
             if (dist > maxRange) { return; }
             Vector3 shootLocation = _targetAttacking.transform.position;
