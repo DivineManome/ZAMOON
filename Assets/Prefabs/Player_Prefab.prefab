@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 470824371898961996}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: -0.03, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -280,7 +280,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1442408004800596235}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.6247241
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -431,10 +431,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -708,10 +708,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7338072655047396312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1428517280467862816
 CanvasRenderer:
@@ -1289,7 +1289,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2869819472529751779}
   m_HandleRect: {fileID: 9013783997792421119}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -1680,10 +1680,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 628520862778499154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3789387148464872388
 CanvasRenderer:
@@ -1706,7 +1706,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.13396227, b: 0.2040731, a: 0}
+  m_Color: {r: 0.35101557, g: 0.7433963, b: 0.09958705, a: 0}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3477,12 +3477,12 @@ RectTransform:
   - {fileID: 6856354702112790894}
   - {fileID: 6798151264786188529}
   - {fileID: 3178742985746509768}
-  m_Father: {fileID: 7338072655047396312}
+  m_Father: {fileID: 3124967088263434854}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -669.99963, y: -230}
-  m_SizeDelta: {x: 500, y: 250}
+  m_AnchoredPosition: {x: 250, y: 250}
+  m_SizeDelta: {x: -500, y: -500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1106411429281484588
 CanvasRenderer:
@@ -3633,7 +3633,7 @@ MonoBehaviour:
   _defenseDisplay: {fileID: 8112630894728378291}
   _staminaDisplay: {fileID: 9209849784989648011}
   _exitButton: {fileID: 9072233258945728517}
-  _canvas: {fileID: 0}
+  _canvas: {fileID: 8503071791286768673}
 --- !u!1 &4919037946775981794
 GameObject:
   m_ObjectHideFlags: 0
@@ -4793,7 +4793,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00085453386, y: 113832.64}
+  m_AnchoredPosition: {x: 0.00085453386, y: -0.00083422166}
   m_SizeDelta: {x: -483, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2676833762223964693
@@ -5793,7 +5793,6 @@ RectTransform:
   m_Children:
   - {fileID: 3032016800832366616}
   - {fileID: 3124967088263434854}
-  - {fileID: 4125963850697269803}
   m_Father: {fileID: 8919493264616443743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5808,7 +5807,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7632896048334417776}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
   m_Camera: {fileID: 0}
@@ -5973,10 +5972,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 628520862778499154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &935975993888938252
 CanvasRenderer:
@@ -6105,9 +6104,9 @@ MonoBehaviour:
   currentHealth: 100
   healthSlider: {fileID: 3071238383088522349}
   defense: 0
-  attack: 0
+  attack: 100
   _isPaused: 0
-  moveSpeed: 5
+  moveSpeed: 10
   dashSpeed: 15
   dashDuration: 0.15
   dashCooldown: 0.5
@@ -6139,7 +6138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: 0}
+  m_Actions: {fileID: -944628639613478452, guid: 09c1bd119a132b145a0b3659555a62a3, type: 3}
   m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
@@ -6199,47 +6198,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
     m_ActionId: 098188d7-4449-451e-9128-a674f62dea21
-    m_ActionName: 'Player/Dash[/Keyboard/e]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 8ce21634-6200-4d4c-a6ac-a4329f327e69
-    m_ActionName: 'UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 27589902-8229-45ff-919f-f5efbcf56c85
-    m_ActionName: 'UI/Submit[/Keyboard/enter]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 44b7c3c3-e5db-4b46-b3da-82212d231e0f
-    m_ActionName: 'UI/Cancel[/Keyboard/escape]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 3986df3e-6e8b-4f8c-8e88-d187f495fdff
-    m_ActionName: 'UI/Point[/Mouse/position]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 8183c0ea-bbf0-4d21-ae4a-6e2845469c55
-    m_ActionName: 'UI/Click[/Mouse/leftButton]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: aa1738b6-63d2-4562-8f64-b14d4ac14971
-    m_ActionName: 'UI/ScrollWheel[/Mouse/scroll]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 1e4d2170-f488-43e7-ab3b-32c3f5c5790d
-    m_ActionName: 'UI/MiddleClick[/Mouse/middleButton]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 87ce5ec4-3b55-40c7-bafa-c84de4f39363
-    m_ActionName: 'UI/RightClick[/Mouse/rightButton]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 28f57734-4c40-4f2c-8758-75544b989207
-    m_ActionName: UI/TrackedDevicePosition
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 5927477f-0bc0-4b98-bf77-84d5f54e2ca3
-    m_ActionName: UI/TrackedDeviceOrientation
+    m_ActionName: 'Player/Dash[/Keyboard/space]'
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3496029432754117478}
@@ -6304,6 +6263,46 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 1969b098-7955-400d-bc6d-99aa7e567dc2
     m_ActionName: 'Player/CallBuddy1[/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 8ce21634-6200-4d4c-a6ac-a4329f327e69
+    m_ActionName: 'UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 27589902-8229-45ff-919f-f5efbcf56c85
+    m_ActionName: 'UI/Submit[/Keyboard/enter]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 44b7c3c3-e5db-4b46-b3da-82212d231e0f
+    m_ActionName: 'UI/Cancel[/Keyboard/escape]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3986df3e-6e8b-4f8c-8e88-d187f495fdff
+    m_ActionName: 'UI/Point[/Mouse/position]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 8183c0ea-bbf0-4d21-ae4a-6e2845469c55
+    m_ActionName: 'UI/Click[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: aa1738b6-63d2-4562-8f64-b14d4ac14971
+    m_ActionName: 'UI/ScrollWheel[/Mouse/scroll]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 1e4d2170-f488-43e7-ab3b-32c3f5c5790d
+    m_ActionName: 'UI/MiddleClick[/Mouse/middleButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 87ce5ec4-3b55-40c7-bafa-c84de4f39363
+    m_ActionName: 'UI/RightClick[/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 28f57734-4c40-4f2c-8758-75544b989207
+    m_ActionName: UI/TrackedDevicePosition
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 5927477f-0bc0-4b98-bf77-84d5f54e2ca3
+    m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3496029432754117478}
@@ -7042,7 +7041,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 32767
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &371632010232987426
 MonoBehaviour:
@@ -7195,6 +7194,7 @@ RectTransform:
   - {fileID: 3328214453933632134}
   - {fileID: 1076161320866872870}
   - {fileID: 4452523268158299345}
+  - {fileID: 4125963850697269803}
   m_Father: {fileID: 7338072655047396312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

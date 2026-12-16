@@ -84,7 +84,7 @@ public class PlayerMovement_S : MainController
     {
         animator = GetComponent<Animator>();
         base.Start();
-        attack = 5.0f;
+        attack = 20.0f;
         defense = 0.0f;
         staminaSlider.value = maxStamina;
         staminaSlider.minValue = 0;
@@ -154,7 +154,6 @@ public class PlayerMovement_S : MainController
         }
         if (!canFire && attackTimer <= 0)
         {
-            Debug.Log("attackTimer is true");
             canFire = true;
             animator.SetBool("IsAttacking", false);
             animator.SetBool("IsSlashing", false);
@@ -331,7 +330,6 @@ public class PlayerMovement_S : MainController
         {
             if (currentStamina < 10f) { return; }
             currentStamina -= 10f;
-            Debug.Log(moveInput.x);
             // set can fire to false and wait the attack timer
             canFire = !canFire;
             attackTimer = 1.0f;

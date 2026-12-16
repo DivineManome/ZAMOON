@@ -74,9 +74,9 @@ public class BuddyController : MainController
 
     void FixedUpdate()
     {
-        base.Update();
-        if (currentHealth <= 0) { buddySprite.color = new Color(0.5f,0.5f,0.5f,1f); rb.linearVelocity = Vector2.zero; return; }
+        if (currentHealth <= 0) { buddySprite.color = new Color(0.5f,0.5f,0.5f,1f); rb.linearVelocity = Vector2.zero; healthSlider.value = currentHealth; return; }
         else { ReviveCanvas.enabled = false; buddySprite.color = new Color(1f, 1f, 1f, 1f); }
+        base.Update();
         agent.nextPosition = rb.position; // keep agent in sync with the real body
         Vector2 desired = agent.desiredVelocity;
         if (!agent.pathPending && agent.hasPath && agent.remainingDistance <= Mathf.Max(agent.stoppingDistance, 0.1f))
@@ -118,7 +118,6 @@ public class BuddyController : MainController
                 if (boxCol)
                 {
                     closestPoint = boxCol.ClosestPoint(transform.position);
-                    Debug.Log(closestPoint);
                 }
             }
             float dist = Vector2.Distance(transform.position, closestPoint);

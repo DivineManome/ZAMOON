@@ -40,8 +40,8 @@ public class MeleeEnemy : EnemyController
 
     private void Awake()
     {
-        _itemDrop.type = (Item.Type)Random.Range(0, 2);
-        _itemDrop.level = Random.Range(1, 2);
+        _itemDrop.type = (Item.Type)Random.Range(0, 4);
+        _itemDrop.level = Random.Range(1, 3);
 
         enemyHealthSlider.minValue = 0;
         enemyHealthSlider.maxValue = _maxHealth;
@@ -126,7 +126,6 @@ public class MeleeEnemy : EnemyController
                     if (_player && _player.enemies.Contains(this))
                     {
                         _player.enemies.Remove(this);
-                        _player = null;
                     }
                 }
             }
@@ -255,7 +254,12 @@ public class MeleeEnemy : EnemyController
         if (!hasGotDrop)
         {
             hasGotDrop = true;
-            _player.AddToInventory(_itemDrop);
+            if (_player)
+            {
+                _itemDrop.type = (Item.Type)Random.Range(0, 3);
+                _itemDrop.level = Random.Range(1, 3);
+                _player.AddToInventory(_itemDrop);
+            }
             StartCoroutine(Wait(3f, gameObject));
         }
     }

@@ -26,7 +26,6 @@ public class AttackEnemy : MonoBehaviour
         {
             if (!_player.enemies.Contains(enemyController))
             {
-                Debug.Log("Add boss");
                 _player.enemies.Add(enemyController);
             }
             return;
