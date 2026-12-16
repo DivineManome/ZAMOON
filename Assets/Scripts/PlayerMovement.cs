@@ -85,7 +85,7 @@ public class PlayerMovement_S : MainController
     {
         animator = GetComponent<Animator>();
         base.Start();
-        attack = 20.0f;
+        attack = 60.0f;
         defense = 0.0f;
         staminaSlider.value = maxStamina;
         staminaSlider.minValue = 0;
@@ -207,6 +207,7 @@ public class PlayerMovement_S : MainController
         cooldown = false;
         isTakingDamage = false;
         playerCamera.transform.position = orgPosCam;
+        takeDamageScreen.enabled = false;
     }
 
     public override void Died()

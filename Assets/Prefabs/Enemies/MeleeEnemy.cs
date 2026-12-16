@@ -257,8 +257,8 @@ public class MeleeEnemy : EnemyController
             hasGotDrop = true;
             if (_player)
             {
-                _itemDrop.type = (Item.Type)Random.Range(0, 2);
-                _itemDrop.level = Random.Range(1, 1);
+                _itemDrop.type = (Item.Type)Random.Range(0, 3);
+                _itemDrop.level = Random.Range(1, 5);
                 _player.AddToInventory(_itemDrop);
             }
             StartCoroutine(Wait(3f, gameObject));

@@ -86,7 +86,7 @@ public class BossHandler : EnemyController
         _jumpSpriteCollider = _jumpSR.gameObject.GetComponent<CircleCollider2D>();
         _isImmuneToDamage = false;
         _defense = 10.0f;
-        name = "Moon #1";
+        name = "ZA MOON";
 
         for (int i = 0; i < _throwSwords.Count; i++)
         {
