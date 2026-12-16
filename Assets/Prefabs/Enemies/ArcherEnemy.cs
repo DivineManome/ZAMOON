@@ -288,7 +288,12 @@ public class ArcherEnemy : EnemyController
         if (!hasGotDrop)
         {
             hasGotDrop = true;
-            _player.AddToInventory(_itemDrop);
+            if (_player)
+            {
+                _itemDrop.type = (Item.Type)Random.Range(0, 2);
+                _itemDrop.level = Random.Range(1, 1);
+                _player.AddToInventory(_itemDrop);
+            }
             StartCoroutine(Wait(3f, gameObject));
         }
     }

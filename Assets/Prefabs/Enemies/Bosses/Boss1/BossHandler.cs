@@ -8,6 +8,7 @@ public class BossHandler : EnemyController
 {
     [SerializeField] private CircleCollider2D _collider;
     [SerializeField] private SpriteRenderer _spriteRenderer;
+    [SerializeField] private Canvas _winScreen;
 
     private BoxCollider2D _thisCollider;
     private float _timer;
@@ -690,6 +691,7 @@ public class BossHandler : EnemyController
     {
         yield return new WaitForSeconds(time);
         Destroy(gameObject);
+        _winScreen.enabled = true;
     }
 
     protected override void Died()

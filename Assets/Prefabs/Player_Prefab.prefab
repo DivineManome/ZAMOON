@@ -279,8 +279,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4584576071476912332}
   m_HandleRect: {fileID: 1442408004800596235}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.6247241
+  m_Value: 0
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -431,10 +431,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -708,10 +708,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 7338072655047396312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1428517280467862816
 CanvasRenderer:
@@ -1289,7 +1289,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2869819472529751779}
   m_HandleRect: {fileID: 9013783997792421119}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -1680,10 +1680,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 628520862778499154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3789387148464872388
 CanvasRenderer:
@@ -2241,9 +2241,9 @@ RectTransform:
   m_Father: {fileID: 628520862778499154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 25}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -860, y: -515}
+  m_SizeDelta: {x: -1720, y: -1030}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8341039409572626380
 CanvasRenderer:
@@ -3477,11 +3477,11 @@ RectTransform:
   - {fileID: 6856354702112790894}
   - {fileID: 6798151264786188529}
   - {fileID: 3178742985746509768}
-  m_Father: {fileID: 7338072655047396312}
+  m_Father: {fileID: 3124967088263434854}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -669.99963, y: -230}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -249.99976, y: 625}
   m_SizeDelta: {x: 500, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1106411429281484588
@@ -4793,7 +4793,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.00085453386, y: 113832.64}
+  m_AnchoredPosition: {x: 0.00085453386, y: 0.00063877564}
   m_SizeDelta: {x: -483, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2676833762223964693
@@ -5793,7 +5793,6 @@ RectTransform:
   m_Children:
   - {fileID: 3032016800832366616}
   - {fileID: 3124967088263434854}
-  - {fileID: 4125963850697269803}
   m_Father: {fileID: 8919493264616443743}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5808,7 +5807,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7632896048334417776}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 0
   m_Camera: {fileID: 0}
@@ -5973,10 +5972,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 628520862778499154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &935975993888938252
 CanvasRenderer:
@@ -6107,6 +6106,8 @@ MonoBehaviour:
   defense: 0
   attack: 0
   _isPaused: 0
+  audioSource: {fileID: 0}
+  sfxClip: {fileID: 0}
   moveSpeed: 5
   dashSpeed: 15
   dashDuration: 0.15
@@ -7195,6 +7196,7 @@ RectTransform:
   - {fileID: 3328214453933632134}
   - {fileID: 1076161320866872870}
   - {fileID: 4452523268158299345}
+  - {fileID: 4125963850697269803}
   m_Father: {fileID: 7338072655047396312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
