@@ -106,7 +106,7 @@ Material:
     - _WarpScale: 5.22
     - _WaveReach: 0.3
     - _WaveSpeed: 0.5
-    - _Wobble: 0
+    - _Wobble: -0.2
     - _ZWrite: 0
     m_Colors:
     - _BankShadow: {r: 0.17811322, g: 0.24528301, b: 0.1698469, a: 1}
@@ -124,7 +124,7 @@ Material:
     - _FoamColor: {r: 0.21483088, g: 0.55158603, b: 0.79622644, a: 1}
     - _GrassDark: {r: 0.11999995, g: 0.33999997, b: 0.15999997, a: 1}
     - _GrassLight: {r: 0.37999994, g: 0.68, b: 0.27999997, a: 1}
-    - _GrassPatchDark: {r: 0.23137254, g: 0.5411765, b: 0.2863616, a: 1}
+    - _GrassPatchDark: {r: 0.10541507, g: 0.81761, b: 0.23162673, a: 1}
     - _GrassPatchLight: {r: 0.37404764, g: 0.5018867, b: 0.401975, a: 1}
     - _MapSize: {r: 32, g: 32, b: 0, a: 0}
     - _MetalDark: {r: 0.4862585, g: 0.54752445, b: 0.5924529, a: 1}
