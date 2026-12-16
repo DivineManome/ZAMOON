@@ -280,7 +280,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1442408004800596235}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.99997383
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -5796,7 +5796,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7632896048334417776}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_RenderMode: 0
   m_Camera: {fileID: 0}
