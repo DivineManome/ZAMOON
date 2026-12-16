@@ -1411,6 +1411,11 @@ MonoBehaviour:
       type: {class: 'Provider2DCache`1[[UnityEngine.Rendering.Universal.Light2DProvider, Unity.RenderPipelines.Universal.2D.Runtime]]', ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data:
         m_Cache: []
+--- !u!223 &306940236 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 8503071791286768673, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+  m_PrefabInstance: {fileID: 2065804564}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &309643051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42599,7 +42604,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5048091657437600334, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 10585049
+      value: 10663722
       objectReference: {fileID: 0}
     - target: {fileID: 5435554045601446055, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_AnchorMax.x
@@ -42609,6 +42614,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5737180187635109499, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: _canvas
+      value: 
+      objectReference: {fileID: 306940236}
     - target: {fileID: 5955201458210591318, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -42703,7 +42712,7 @@ PrefabInstance:
       objectReference: {fileID: -944628639613478452, guid: 09c1bd119a132b145a0b3659555a62a3, type: 3}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.size
-      value: 17
+      value: 19
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_ActionId
@@ -42775,11 +42784,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[17].m_ActionId
-      value: 24908448-c609-4bc3-a128-ea258674378a
+      value: f0568781-757c-4855-be78-16a5cc53b478
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[18].m_ActionId
-      value: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
+      value: 30189503-e850-4f5f-9419-5b4d968858c4
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[1].m_ActionName
@@ -42847,11 +42856,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[17].m_ActionName
-      value: UI/TrackedDevicePosition
+      value: 'Player/ReviveBuddy[/Keyboard/e]'
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[18].m_ActionName
-      value: UI/TrackedDeviceOrientation
+      value: 'Player/OpenInventory[/Keyboard/t]'
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.size
@@ -42898,6 +42907,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[18].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 0
       objectReference: {fileID: 0}
@@ -42926,6 +42939,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[18].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2065804566}
@@ -42951,6 +42972,14 @@ PrefabInstance:
       objectReference: {fileID: 2065804566}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[6].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2065804566}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2065804566}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[18].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2065804566}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
@@ -42998,6 +43027,14 @@ PrefabInstance:
       value: CallBuddy
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ReviveBuddy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[18].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenInventory
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: PlayerMovement_S, Assembly-CSharp
       objectReference: {fileID: 0}
@@ -43026,6 +43063,14 @@ PrefabInstance:
       value: PlayerMovement_S, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerMovement_S, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[18].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayerMovement_S, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
@@ -43051,6 +43096,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
       propertyPath: m_ActionEvents.Array.data[6].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[17].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 7961632139488861615, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
+      propertyPath: m_ActionEvents.Array.data[18].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8195771159464049396, guid: 19c0a10d720d2654297574c1d85be84f, type: 3}
