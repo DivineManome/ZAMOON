@@ -57,9 +57,9 @@ MonoBehaviour:
   type: 0
   _isActive: 0
   _colors:
-  - {r: 1, g: 0, b: 0, a: 1}
-  - {r: 0, g: 0.7490196, b: 1, a: 1}
-  - {r: 0.4980392, g: 1, b: 0, a: 1}
+  - {r: 0.7283019, g: 0.28444993, b: 0.28444993, a: 1}
+  - {r: 0.5192808, g: 0.5571291, b: 0.5698112, a: 1}
+  - {r: 0.81886786, g: 0.34454247, b: 0.4508595, a: 1}
   _levelText: {fileID: 406818906725635641}
 --- !u!222 &8795573545147516146
 CanvasRenderer:
@@ -82,7 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.81886786, g: 0.81751573, b: 0.81423277, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
