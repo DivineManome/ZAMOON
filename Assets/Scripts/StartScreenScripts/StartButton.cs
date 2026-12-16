@@ -7,6 +7,7 @@ public class StartButton : MonoBehaviour
 
     public AudioSource audioSource;
     public AudioClip sfxClip;
+    public AudioClip sfxClipRiser;
 
     void Start()
     {
@@ -18,5 +19,6 @@ public class StartButton : MonoBehaviour
     void ClickSound()
     {
         audioSource.PlayOneShot(sfxClip);
+        audioSource.PlayOneShot(sfxClipRiser);
     }
 }

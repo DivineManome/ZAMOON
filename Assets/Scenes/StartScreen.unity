@@ -1015,6 +1015,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StartButton
   audioSource: {fileID: 352649358}
   sfxClip: {fileID: 8300000, guid: 3d92ce3b39c555546ab8b0d835233a64, type: 3}
+  sfxClipRiser: {fileID: 8300000, guid: 360497f0d67bee84f945adf01e299867, type: 3}
 --- !u!1 &445769105
 GameObject:
   m_ObjectHideFlags: 0
